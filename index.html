@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAIHub – Free Online AI & Utility Tools</title>
+<meta name="description" content="60+ free online tools: word counter, password generator, BMI calculator, JSON formatter, typing test, pomodoro timer and more. No sign up needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0b12;--bg2:#111119;--bg3:#17171f;--bg4:#1e1e28;--bg5:#252534;
+  --card:#13131c;--card2:#1a1a26;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#eeeef8;--muted:#8888aa;--muted2:#55556a;
+  --accent:#7c6dfa;--accent2:#a594ff;--accent3:#c4b8ff;
+  --teal:#2dd4bf;--pink:#f472b6;--amber:#fbbf24;--green:#34d399;--blue:#60a5fa;--red:#f87171;
+  --r:12px;--r2:8px;--r3:18px;--r4:24px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Syne',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+input,textarea,select{font-family:'DM Sans',sans-serif}
+img{max-width:100%;height:auto}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:3px}
+
+/* ===== LAYOUT ===== */
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;z-index:200;transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.main-wrap{margin-left:248px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:62px;background:rgba(11,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:100}
+.page-content{padding:36px 32px;max-width:1160px;width:100%}
+
+/* ===== SIDEBAR ===== */
+.logo-wrap{padding:22px 20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.3px}
+.logo-name span{color:var(--accent2)}
+.nav-group{padding:14px 12px 4px}
+.nav-group-label{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted2);padding:0 8px;margin-bottom:5px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r2);cursor:pointer;font-size:13.5px;color:var(--muted);transition:all .15s;margin-bottom:1px;user-select:none}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(124,109,250,.16);color:var(--accent2);font-weight:500}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.8}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px}
+.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted2)}
+
+/* ===== TOPBAR ===== */
+.menu-btn{display:none;background:transparent;border:1px solid var(--border2);border-radius:var(--r2);padding:7px 10px;color:var(--muted);align-items:center;justify-content:center}
+.search-bar{display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:0 14px;flex:1;max-width:420px;transition:border .15s}
+.search-bar:focus-within{border-color:var(--accent)}
+.search-bar input{background:transparent;border:none;outline:none;color:var(--text);font-size:13.5px;width:100%;padding:9px 0}
+.search-bar input::placeholder{color:var(--muted2)}
+.topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:var(--r2);font-size:13.5px;font-weight:500;border:none;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#8d7ffb;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg4);color:var(--text)}
+.btn-teal{background:rgba(45,212,191,.15);color:var(--teal);border:1px solid rgba(45,212,191,.25)}
+.btn-teal:hover{background:rgba(45,212,191,.25)}
+.btn-sm{padding:6px 13px;font-size:12.5px}
+.btn-xs{padding:4px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* ===== PAGES ===== */
+.page{display:none;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== HOME HERO ===== */
+.hero{padding:64px 0 52px;text-align:center;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(124,109,250,.18),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(124,109,250,.13);border:1px solid rgba(124,109,250,.3);color:var(--accent2);padding:5px 15px;border-radius:20px;font-size:12.5px;font-weight:500;margin-bottom:22px}
+.hero-badge span{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1.08;margin-bottom:18px}
+.hero h1 .grad{background:linear-gradient(135deg,#fff 30%,var(--accent2) 70%,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:17px;color:var(--muted);max-width:500px;margin:0 auto 34px;font-weight:300}
+.hero-search{background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);padding:7px 7px 7px 20px;display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 44px;transition:border .15s}
+.hero-search:focus-within{border-color:var(--accent)}
+.hero-search input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:15px;padding:9px 0}
+.hero-search input::placeholder{color:var(--muted2)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.hero-stat .num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800}
+.hero-stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.stat-divider{width:1px;height:36px;background:var(--border2)}
+
+/* ===== SECTION ===== */
+.section{margin-bottom:52px}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.sec-title{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.see-all{font-size:13px;color:var(--accent2);cursor:pointer;padding-bottom:2px;border-bottom:1px solid transparent}
+.see-all:hover{border-bottom-color:var(--accent2)}
+
+/* ===== GRIDS ===== */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+/* ===== TOOL CARD ===== */
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.tool-card:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:13px;flex-shrink:0}
+.tc-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.tc-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.tc-footer{display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+.tc-arrow{position:absolute;top:14px;right:14px;color:var(--muted2);opacity:0;transform:translate(-3px,3px);transition:all .18s}
+.tool-card:hover .tc-arrow{opacity:1;transform:translate(0,0)}
+
+/* ===== CATEGORY CARD ===== */
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:14px}
+.cat-card:hover{border-color:var(--border2);background:var(--card2);transform:translateY(-2px)}
+.cat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.cat-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.cat-count{font-size:12px;color:var(--muted)}
+
+/* ===== ICON COLORS ===== */
+.ic-purple{background:linear-gradient(135deg,rgba(124,109,250,.22),rgba(165,148,255,.08));color:var(--accent2)}
+.ic-teal{background:linear-gradient(135deg,rgba(45,212,191,.2),rgba(45,212,191,.05));color:var(--teal)}
+.ic-pink{background:linear-gradient(135deg,rgba(244,114,182,.2),rgba(244,114,182,.05));color:var(--pink)}
+.ic-amber{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(251,191,36,.05));color:var(--amber)}
+.ic-blue{background:linear-gradient(135deg,rgba(96,165,250,.2),rgba(96,165,250,.05));color:var(--blue)}
+.ic-green{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(52,211,153,.05));color:var(--green)}
+
+/* ===== PILLS ===== */
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;font-weight:500}
+.pill-purple{background:rgba(124,109,250,.14);color:var(--accent2)}
+.pill-teal{background:rgba(45,212,191,.12);color:var(--teal)}
+.pill-pink{background:rgba(244,114,182,.12);color:var(--pink)}
+.pill-amber{background:rgba(251,191,36,.12);color:var(--amber)}
+.pill-blue{background:rgba(96,165,250,.12);color:var(--blue)}
+.pill-green{background:rgba(52,211,153,.12);color:var(--green)}
+.pill-hot{background:rgba(251,191,36,.14);color:var(--amber);display:inline-flex;align-items:center;gap:3px}
+
+/* ===== TOOL DETAIL ===== */
+.tool-detail-wrap{max-width:920px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;cursor:pointer;margin-bottom:22px;padding:4px 0;border:none;background:transparent}
+.back-btn:hover{color:var(--text)}
+.tool-hero{background:var(--card);border:1px solid var(--border);border-radius:var(--r3);padding:26px 30px;margin-bottom:20px;display:flex;align-items:flex-start;gap:20px}
+.tool-hero-icon{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.tool-hero h2{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.tool-hero p{color:var(--muted);font-size:14px;line-height:1.6}
+.tool-body{background:var(--card);border:1px solid var(--border);border-radius:var(--r3);padding:28px 30px}
+
+/* ===== FORM ELEMENTS ===== */
+.field-group{margin-bottom:18px}
+.field-label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:7px}
+textarea,input[type=text],input[type=number],input[type=date],input[type=password],select{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);
+  color:var(--text);font-size:14px;padding:11px 13px;outline:none;transition:border .15s;
+  font-family:'DM Sans',sans-serif;
+}
+textarea:focus,input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,input[type=password]:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:100px}
+select{cursor:pointer;-webkit-appearance:none}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;height:4px}
+input[type=color]{width:100%;height:56px;cursor:pointer;border-radius:var(--r2);border:1px solid var(--border2);background:var(--bg3);padding:4px}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+input[type=radio]{accent-color:var(--accent);cursor:pointer}
+
+/* ===== OUTPUT BOX ===== */
+.output-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;min-height:72px;font-size:14px;line-height:1.7;color:var(--text);word-break:break-all;white-space:pre-wrap}
+.code-box{background:#0d0d16;border:1px solid var(--border2);border-radius:var(--r2);padding:16px;font-family:'Courier New',monospace;font-size:13px;color:#c4c4e8;overflow:auto;white-space:pre;min-height:100px;tab-size:2}
+
+/* ===== STATS ROW ===== */
+.stats-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stat-card{background:var(--bg4);border-radius:var(--r2);padding:10px 16px;font-size:13px}
+.stat-card span{color:var(--muted);font-size:11.5px;display:block;margin-bottom:2px}
+.stat-card strong{font-size:22px;font-family:'Syne',sans-serif;font-weight:700}
+
+/* ===== ACTION ROW ===== */
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ===== TABS ===== */
+.tabs{display:flex;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r2);padding:4px;gap:3px;margin-bottom:20px;flex-wrap:wrap}
+.tab-btn{padding:8px 16px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--muted);transition:all .14s;background:transparent;border:none;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.tab-btn.active{background:var(--bg3);color:var(--text);font-weight:500}
+
+/* ===== PROGRESS ===== */
+.progress-track{background:var(--bg4);border-radius:4px;height:8px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:4px;transition:width .35s ease}
+
+/* ===== TYPING TEST ===== */
+.typing-display{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:22px 20px;font-size:17px;line-height:1.85;letter-spacing:.25px;cursor:text;min-height:100px;position:relative}
+.t-char{color:var(--muted2)}
+.t-correct{color:var(--green)}
+.t-wrong{color:var(--red);background:rgba(248,113,113,.12);border-radius:2px}
+.t-current{background:var(--accent);color:#fff;border-radius:2px}
+
+/* ===== POMODORO ===== */
+.pom-time{font-family:'Syne',sans-serif;font-size:72px;font-weight:800;text-align:center;letter-spacing:-3px;color:var(--text)}
+.pom-label{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 28px}
+.pom-btns{display:flex;justify-content:center;gap:12px}
+
+/* ===== CALCULATOR ===== */
+.calc-display{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:14px 18px 12px;text-align:right;margin-bottom:14px}
+.calc-expr{font-size:13px;color:var(--muted);min-height:18px;margin-bottom:4px}
+.calc-val{font-family:'Syne',sans-serif;font-size:36px;font-weight:700;word-break:break-all}
+.calc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.calc-btn{padding:14px 8px;border-radius:var(--r2);font-size:15px;font-family:'Syne',sans-serif;font-weight:600;border:1px solid var(--border2);background:var(--bg3);color:var(--text);cursor:pointer;transition:all .12s;text-align:center}
+.calc-btn:hover{background:var(--bg4);border-color:var(--border2)}
+.calc-btn:active{transform:scale(.95)}
+.calc-btn.op{color:var(--accent2);background:rgba(124,109,250,.1)}
+.calc-btn.eq{background:var(--accent);color:#fff;border-color:var(--accent)}
+.calc-btn.eq:hover{background:#8d7ffb}
+.calc-btn.fn{color:var(--teal);background:rgba(45,212,191,.08)}
+.calc-btn.clr{color:var(--red);background:rgba(248,113,113,.08)}
+
+/* ===== HOW TO USE ===== */
+.how-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;margin-top:18px}
+.how-box h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.how-step{display:flex;gap:14px;margin-bottom:12px}
+.how-num{width:28px;height:28px;border-radius:50%;background:rgba(124,109,250,.18);color:var(--accent2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif}
+.how-txt{font-size:14px;color:var(--muted);padding-top:5px;line-height:1.6}
+.how-txt strong{color:var(--text)}
+
+/* ===== FAQ ===== */
+.faq-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:4px 24px}
+.faq-item{border-bottom:1px solid var(--border);padding:15px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none}
+.faq-q svg{width:15px;height:15px;color:var(--muted);flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:9px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ===== BLOG ===== */
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .18s}
+.blog-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.blog-emoji{font-size:36px;margin-bottom:14px}
+.blog-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;line-height:1.4;margin-bottom:10px}
+.blog-meta{font-size:12px;color:var(--muted)}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:12px 18px;font-size:13.5px;z-index:9999;transform:translateY(80px);opacity:0;transition:all .28s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:280px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.ok{border-color:rgba(52,211,153,.3);color:var(--green)}
+#toast.err{border-color:rgba(248,113,113,.3);color:var(--red)}
+
+/* ===== OVERLAY ===== */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;backdrop-filter:blur(2px)}
+
+/* ===== FEATURE CARDS ===== */
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.feature-card .icon{font-size:28px;margin-bottom:12px}
+.feature-card h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.feature-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ===== INLINE HELPERS ===== */
+.row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.col{flex:1;min-width:0}
+.divider{border:none;border-top:1px solid var(--border);margin:22px 0}
+.center{text-align:center}
+.mt8{margin-top:8px}
+.mt12{margin-top:12px}
+.mt16{margin-top:16px}
+.mb16{margin-bottom:16px}
+.mono{font-family:'Courier New',monospace;font-size:13px}
+.text-muted{color:var(--muted)}
+.text-accent{color:var(--accent2)}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.text-amber{color:var(--amber)}
+.fw600{font-weight:600}
+
+/* ===== COLOR SWATCH ===== */
+.swatch-grid{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.swatch{width:30px;height:30px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:transform .12s}
+.swatch:hover{transform:scale(1.15)}
+
+/* ===== RELATED TOOLS ===== */
+.related-section{margin-top:24px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  #overlay{display:none}
+  #overlay.show{display:block}
+  .main-wrap{margin-left:0}
+  .menu-btn{display:flex}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:40px}
+  .page-content{padding:24px 18px}
+}
+@media(max-width:600px){
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  .hero-stats{gap:20px}
+  .stat-divider{display:none}
+  .hero-search{padding:5px 5px 5px 15px}
+  .calc-grid{grid-template-columns:repeat(4,1fr)}
+  .topbar{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- ======= SIDEBAR ======= -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo-wrap">
+    <div class="logo-icon">S</div>
+    <div class="logo-name">Study<span>AI</span>Hub</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-item active" id="nav-home" onclick="goPage('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Home
+    </div>
+    <div class="nav-item" id="nav-tools" onclick="goPage('tools')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      All Tools <span class="nav-badge">60+</span>
+    </div>
+    <div class="nav-item" id="nav-blog" onclick="goPage('blog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Blog
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Categories</div>
+    <div class="nav-item" onclick="filterAndGo('AI')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      AI Tools
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Text')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4,7 4,4 20,4 20,7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      Text Tools
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Image')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      Image Tools
+    </div>
+    <div class="nav-item" onclick="filterAndGo('PDF')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      PDF Tools
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Dev')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg>
+      Dev Tools
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Calc')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+      Calculators
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Productivity')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      Productivity
+    </div>
+    <div class="nav-item" onclick="filterAndGo('Video')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17 23,7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      Video & Audio
+    </div>
+  </div>
+
+  <div class="sidebar-footer">© 2025 StudyAIHub · Free Forever</div>
+</aside>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ======= MAIN ======= -->
+<div class="main-wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="btn menu-btn" onclick="toggleSidebar()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted2);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search 60+ tools…" id="globalSearch" oninput="liveSearch(this.value)">
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost btn-sm" onclick="goPage('home')">Home</button>
+      <button class="btn btn-primary btn-sm" onclick="goPage('tools')">All Tools →</button>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-content">
+
+    <!-- ========== HOME PAGE ========== -->
+    <div class="page active" id="page-home">
+
+      <div class="hero">
+        <div class="hero-badge"><span></span> 60+ Free Tools — No Sign Up Required</div>
+        <h1><span class="grad">All-in-One Free</span><br>Tool Platform</h1>
+        <p>AI tools, text converters, calculators, dev utilities, productivity apps — all free, all instant.</p>
+        <div class="hero-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted2);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Try 'Word Counter', 'JSON Formatter', 'BMI Calculator'…" id="heroSearch" oninput="liveSearch(this.value)">
+          <button class="btn btn-primary" onclick="goPage('tools')">Explore All →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">60+</div><div class="lbl">Free Tools</div></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><div class="num">9</div><div class="lbl">Categories</div></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><div class="num">100%</div><div class="lbl">Free Forever</div></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><div class="num">0</div><div class="lbl">Sign Ups Needed</div></div>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="section">
+        <div class="sec-header">
+          <div><div class="sec-title">🔥 Trending Tools</div><div class="sec-sub">Most popular right now</div></div>
+          <span class="see-all" onclick="goPage('tools')">View all →</span>
+        </div>
+        <div class="g4" id="trending-grid"></div>
+      </div>
+
+      <!-- Categories -->
+      <div class="section">
+        <div class="sec-header"><div class="sec-title">Browse by Category</div></div>
+        <div class="g4" id="home-cats"></div>
+      </div>
+
+      <!-- AI Tools -->
+      <div class="section">
+        <div class="sec-header">
+          <div><div class="sec-title">✨ AI-Powered Tools</div><div class="sec-sub">Smart tools with AI capabilities</div></div>
+        </div>
+        <div class="g3" id="ai-home-grid"></div>
+      </div>
+
+      <!-- Why Us -->
+      <div class="section">
+        <div class="sec-header"><div class="sec-title">Why StudyAIHub?</div></div>
+        <div class="g3">
+          <div class="feature-card"><div class="icon">⚡</div><h4>Instant & Fast</h4><p>All tools run locally in your browser. Zero loading, zero waiting.</p></div>
+          <div class="feature-card"><div class="icon">🔒</div><h4>Privacy First</h4><p>Your data never leaves your device. No tracking, no storage.</p></div>
+          <div class="feature-card"><div class="icon">♾️</div><h4>Always Free</h4><p>No subscription, no credit card, no ads. Free forever.</p></div>
+          <div class="feature-card"><div class="icon">📱</div><h4>Mobile Ready</h4><p>Every tool works perfectly on phones, tablets, and desktops.</p></div>
+          <div class="feature-card"><div class="icon">🔄</div><h4>New Tools Weekly</h4><p>We add new tools every week based on community requests.</p></div>
+          <div class="feature-card"><div class="icon">🌍</div><h4>No Install Needed</h4><p>Open any tool instantly in your browser. Nothing to download.</p></div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section">
+        <div class="sec-header"><div class="sec-title">Frequently Asked Questions</div></div>
+        <div class="faq-box">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are all tools really completely free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg></div><div class="faq-a">Yes! Every tool on StudyAIHub is 100% free with zero hidden charges, no credit card required, and no sign-up needed.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is my data safe and private?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg></div><div class="faq-a">Absolutely. All text tools process data entirely in your browser. Nothing is sent to any server. Your files and text are 100% private.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I use these tools on my phone?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg></div><div class="faq-a">Yes! StudyAIHub is fully responsive and works on all devices — smartphones, tablets, and desktops.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How often are new tools added?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg></div><div class="faq-a">We add new tools every week. Follow our blog or bookmark this page to stay updated with the latest additions.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I suggest a new tool?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg></div><div class="faq-a">Of course! We love community suggestions. We prioritize the most requested tools in our weekly development cycle.</div></div>
+        </div>
+      </div>
+
+    </div><!-- /home -->
+
+    <!-- ========== TOOLS PAGE ========== -->
+    <div class="page" id="page-tools">
+      <div class="section">
+        <div class="sec-header">
+          <div><div class="sec-title">All Tools</div><div class="sec-sub" id="tools-count-label">Showing all tools</div></div>
+        </div>
+        <div class="tabs" id="tools-cat-tabs"></div>
+        <div class="g4" id="all-tools-grid"></div>
+      </div>
+    </div>
+
+    <!-- ========== BLOG PAGE ========== -->
+    <div class="page" id="page-blog">
+      <div class="section">
+        <div class="sec-header"><div class="sec-title">Blog & Resources</div></div>
+        <div class="g3" id="blog-grid"></div>
+      </div>
+    </div>
+
+    <!-- ========== TOOL DETAIL PAGE ========== -->
+    <div class="page" id="page-tool">
+      <div id="tool-render"></div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /main-wrap -->
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const CATS = [
+  {id:'AI',    name:'AI Tools',      icon:'🤖', cls:'ic-purple', pill:'pill-purple', count:8},
+  {id:'Text',  name:'Text Tools',    icon:'📝', cls:'ic-blue',   pill:'pill-blue',   count:8},
+  {id:'Image', name:'Image Tools',   icon:'🖼️', cls:'ic-teal',   pill:'pill-teal',   count:8},
+  {id:'PDF',   name:'PDF Tools',     icon:'📄', cls:'ic-amber',  pill:'pill-amber',  count:5},
+  {id:'Dev',   name:'Dev Tools',     icon:'💻', cls:'ic-green',  pill:'pill-green',  count:7},
+  {id:'Calc',  name:'Calculators',   icon:'🧮', cls:'ic-pink',   pill:'pill-pink',   count:7},
+  {id:'Productivity',name:'Productivity',icon:'⏱️',cls:'ic-purple',pill:'pill-purple',count:6},
+  {id:'Video', name:'Video & Audio', icon:'🎵', cls:'ic-teal',   pill:'pill-teal',   count:6},
+];
+
+const TOOLS = [
+  // AI
+  {id:'ai-para',    name:'AI Paraphraser',      desc:'Rewrite text with AI keeping meaning intact',  cat:'AI',    icon:'🔄', hot:true},
+  {id:'ai-summ',    name:'AI Summarizer',        desc:'Summarize long text into key bullet points',   cat:'AI',    icon:'📋', hot:true},
+  {id:'ai-caption', name:'AI Caption Generator', desc:'Generate engaging social media captions',      cat:'AI',    icon:'💬'},
+  {id:'ai-hashtag', name:'AI Hashtag Generator', desc:'Get viral hashtags for any topic',             cat:'AI',    icon:'#️⃣'},
+  {id:'ai-notes',   name:'AI Study Notes',       desc:'Convert lectures into structured study notes', cat:'AI',    icon:'📚', hot:true},
+  {id:'ai-resume',  name:'AI Resume Builder',    desc:'Build a professional resume with AI',          cat:'AI',    icon:'📄'},
+  {id:'ai-email',   name:'AI Email Writer',      desc:'Draft professional emails in seconds',         cat:'AI',    icon:'✉️'},
+  {id:'ai-upscale', name:'AI Image Upscaler',    desc:'Upscale images 4× with AI',                   cat:'AI',    icon:'🔍'},
+  // Text
+  {id:'word-counter', name:'Word Counter',          desc:'Count words, chars, sentences in real-time', cat:'Text', icon:'🔢', hot:true},
+  {id:'char-counter', name:'Character Counter',     desc:'Count characters with or without spaces',    cat:'Text', icon:'Aa'},
+  {id:'text-case',    name:'Text Case Converter',   desc:'UPPER, lower, Title, camelCase, snake_case', cat:'Text', icon:'🔡'},
+  {id:'remove-dupes', name:'Remove Duplicate Lines',desc:'Remove repeated lines from any text',        cat:'Text', icon:'🗑️'},
+  {id:'pass-gen',     name:'Password Generator',    desc:'Generate secure random passwords instantly', cat:'Text', icon:'🔑', hot:true},
+  {id:'lorem',        name:'Lorem Ipsum Generator', desc:'Generate placeholder paragraphs or words',   cat:'Text', icon:'📃'},
+  {id:'fancy-text',   name:'Fancy Text Generator',  desc:'Convert text to stylish Unicode fonts',      cat:'Text', icon:'✨'},
+  {id:'markdown',     name:'Markdown Previewer',    desc:'Write Markdown and see live HTML preview',   cat:'Text', icon:'👁️'},
+  // Image
+  {id:'img-compress', name:'Image Compressor',    desc:'Compress images — reduce size without quality loss', cat:'Image', icon:'🗜️', hot:true},
+  {id:'jpg-png',      name:'JPG to PNG',           desc:'Convert JPG images to transparent PNG',            cat:'Image', icon:'🔄'},
+  {id:'png-jpg',      name:'PNG to JPG',           desc:'Convert PNG images to JPG',                        cat:'Image', icon:'🔄'},
+  {id:'resize-img',   name:'Resize Image',         desc:'Resize images to any exact dimension',             cat:'Image', icon:'📐'},
+  {id:'crop-img',     name:'Crop Image',           desc:'Crop images to any size or ratio',                 cat:'Image', icon:'✂️'},
+  {id:'bg-remove',    name:'Background Remover',   desc:'Remove image backgrounds with AI',                 cat:'Image', icon:'🎭', hot:true},
+  {id:'blur-img',     name:'Blur Image',           desc:'Apply Gaussian blur to images',                    cat:'Image', icon:'💭'},
+  {id:'qr-code',      name:'QR Code Generator',    desc:'Generate QR codes for any URL or text',            cat:'Image', icon:'▦', hot:true},
+  // PDF
+  {id:'merge-pdf',    name:'Merge PDF',      desc:'Combine multiple PDFs into one',           cat:'PDF', icon:'📎', hot:true},
+  {id:'split-pdf',    name:'Split PDF',      desc:'Split a PDF into individual pages',        cat:'PDF', icon:'✂️'},
+  {id:'compress-pdf', name:'Compress PDF',   desc:'Reduce PDF file size significantly',       cat:'PDF', icon:'🗜️'},
+  {id:'pdf-word',     name:'PDF to Word',    desc:'Convert PDF to editable Word document',   cat:'PDF', icon:'📝'},
+  {id:'word-pdf',     name:'Word to PDF',    desc:'Convert Word documents to PDF',           cat:'PDF', icon:'📄'},
+  // Dev
+  {id:'json-fmt',    name:'JSON Formatter',       desc:'Format, validate and minify JSON',          cat:'Dev', icon:'{ }', hot:true},
+  {id:'base64',      name:'Base64 Encoder',       desc:'Encode and decode Base64 strings',          cat:'Dev', icon:'🔐'},
+  {id:'regex-test',  name:'Regex Tester',         desc:'Test regular expressions with live matches',cat:'Dev', icon:'.*'},
+  {id:'color-pick',  name:'Color Picker',         desc:'Pick colors and get HEX, RGB, HSL values',  cat:'Dev', icon:'🎨', hot:true},
+  {id:'code-min',    name:'Code Minifier',        desc:'Minify HTML, CSS or JavaScript',            cat:'Dev', icon:'⚡'},
+  {id:'html-prev',   name:'HTML Previewer',       desc:'Write HTML and see live preview',           cat:'Dev', icon:'🌐'},
+  {id:'uuid-gen',    name:'UUID Generator',       desc:'Generate unique UUIDs instantly',           cat:'Dev', icon:'🆔'},
+  // Calc
+  {id:'age-calc',  name:'Age Calculator',         desc:'Calculate exact age from date of birth',   cat:'Calc', icon:'🎂', hot:true},
+  {id:'bmi-calc',  name:'BMI Calculator',         desc:'Calculate Body Mass Index & health status',cat:'Calc', icon:'⚖️'},
+  {id:'pct-calc',  name:'Percentage Calculator',  desc:'Calculate percentages, increase, decrease',cat:'Calc', icon:'%'},
+  {id:'gpa-calc',  name:'GPA Calculator',         desc:'Calculate Grade Point Average easily',     cat:'Calc', icon:'🎓'},
+  {id:'emi-calc',  name:'EMI Calculator',         desc:'Calculate loan EMI and total interest',    cat:'Calc', icon:'💰'},
+  {id:'sci-calc',  name:'Scientific Calculator',  desc:'Full scientific calculator with functions',cat:'Calc', icon:'🔬'},
+  {id:'tip-calc',  name:'Tip Calculator',         desc:'Calculate tip and split bills easily',     cat:'Calc', icon:'🍽️'},
+  // Productivity
+  {id:'typing-test', name:'Typing Speed Test', desc:'Test your WPM with real-time accuracy',      cat:'Productivity', icon:'⌨️', hot:true},
+  {id:'pomodoro',    name:'Pomodoro Timer',    desc:'Stay focused with the Pomodoro technique',   cat:'Productivity', icon:'🍅'},
+  {id:'notes',       name:'Notes App',         desc:'Quick notes that save in your browser',      cat:'Productivity', icon:'🗒️'},
+  {id:'habit',       name:'Habit Tracker',     desc:'Build and track daily habits',               cat:'Productivity', icon:'✅'},
+  {id:'planner',     name:'Daily Planner',     desc:'Plan your day with a clean interface',       cat:'Productivity', icon:'📅'},
+  {id:'focus-timer', name:'Focus Timer',       desc:'Simple countdown timer for deep work',       cat:'Productivity', icon:'🎯'},
+  // Video
+  {id:'vid-audio',  name:'Video to Audio',         desc:'Extract audio from video files',           cat:'Video', icon:'🎵'},
+  {id:'mp4-mp3',    name:'MP4 to MP3',             desc:'Convert MP4 videos to MP3 audio',         cat:'Video', icon:'🎧'},
+  {id:'vid-comp',   name:'Video Compressor',       desc:'Compress videos for easy sharing',        cat:'Video', icon:'🗜️'},
+  {id:'audio-trim', name:'Audio Trimmer',          desc:'Trim audio to any start/end time',        cat:'Video', icon:'✂️'},
+  {id:'voice-rec',  name:'Voice Recorder',         desc:'Record voice memos right in browser',     cat:'Video', icon:'🎙️'},
+  {id:'subtitles',  name:'AI Subtitle Generator',  desc:'Auto-generate subtitles for videos',      cat:'Video', icon:'💬'},
+];
+
+const BLOG_POSTS = [
+  {title:'10 AI Tools That Will Transform Your Productivity in 2025',tag:'AI',time:'5 min',icon:'🤖',date:'Dec 15, 2024'},
+  {title:'Complete Guide to PDF Tools: Merge, Split & Compress',tag:'PDF',time:'8 min',icon:'📄',date:'Dec 10, 2024'},
+  {title:'How to Boost Typing Speed to 100+ WPM: Full Guide',tag:'Tips',time:'6 min',icon:'⌨️',date:'Dec 5, 2024'},
+  {title:'Password Security in 2025: What Every User Must Know',tag:'Security',time:'4 min',icon:'🔑',date:'Nov 28, 2024'},
+  {title:'Understanding BMI: A Comprehensive Health Guide',tag:'Health',time:'5 min',icon:'⚖️',date:'Nov 22, 2024'},
+  {title:'Markdown for Beginners: Write Better Documentation Fast',tag:'Dev',time:'7 min',icon:'📝',date:'Nov 18, 2024'},
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+let activePage = 'home';
+let activeCat  = 'All';
+let activeToolId = null;
+// Pomodoro
+let pomInterval = null, pomRunning = false, pomLeft = 25*60, pomMode = 'work';
+// Typing
+let typPos = 0, typCorrect = 0, typTotal = 0, typStarted = false, typInterval = null, typTimeLeft = 60;
+const TYP_TEXT = "The quick brown fox jumps over the lazy dog. Sphinx of black quartz judge my vow. Pack my box with five dozen liquor jugs. How valiantly the jungle echoes at dawn.";
+// Notes
+let notesData = JSON.parse(localStorage.getItem('sah_notes') || '[]');
+// Habit Tracker
+let habitsData = JSON.parse(localStorage.getItem('sah_habits') || '[]');
+// Planner
+let plannerData = JSON.parse(localStorage.getItem('sah_planner') || '[]');
+// Calc
+let calcExpr = '', calcVal = '0';
+// Focus Timer
+let focusInterval = null, focusRunning = false, focusLeft = 25*60;
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+function goPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  activePage = page;
+  window.scrollTo(0, 0);
+  if (page === 'home')  renderHome();
+  if (page === 'tools') renderTools();
+  if (page === 'blog')  renderBlog();
+}
+
+function filterAndGo(cat) {
+  activeCat = cat;
+  goPage('tools');
+}
+
+function liveSearch(q) {
+  if (q.length > 1) {
+    activeCat = 'All';
+    goPage('tools');
+    renderTools(q);
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ============================================================
+   RENDER HOME
+============================================================ */
+function renderHome() {
+  const trending = TOOLS.filter(t => t.hot).slice(0, 8);
+  document.getElementById('trending-grid').innerHTML = trending.map(toolCardHTML).join('');
+  document.getElementById('home-cats').innerHTML = CATS.map(c => `
+    <div class="cat-card" onclick="filterAndGo('${c.id}')">
+      <div class="cat-icon ${c.cls}">${c.icon}</div>
+      <div>
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-count">${c.count} tools</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('ai-home-grid').innerHTML = TOOLS.filter(t => t.cat === 'AI').slice(0, 6).map(toolCardHTML).join('');
+}
+
+/* ============================================================
+   RENDER TOOLS
+============================================================ */
+function renderTools(search = '') {
+  const cats = ['All', ...CATS.map(c => c.id)];
+  const labels = {All:'All',AI:'AI',Text:'Text',Image:'Image',PDF:'PDF',Dev:'Dev',Calc:'Calc',Productivity:'Productivity',Video:'Video'};
+  document.getElementById('tools-cat-tabs').innerHTML = cats.map(c =>
+    `<button class="tab-btn${activeCat===c?' active':''}" onclick="setCat('${c}')">${labels[c]||c}</button>`
+  ).join('');
+  let filtered = TOOLS;
+  if (activeCat !== 'All') filtered = filtered.filter(t => t.cat === activeCat);
+  if (search) filtered = filtered.filter(t =>
+    t.name.toLowerCase().includes(search.toLowerCase()) ||
+    t.desc.toLowerCase().includes(search.toLowerCase())
+  );
+  document.getElementById('tools-count-label').textContent = `Showing ${filtered.length} tool${filtered.length !== 1 ? 's' : ''}`;
+  document.getElementById('all-tools-grid').innerHTML = filtered.length
+    ? filtered.map(toolCardHTML).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)">No tools found for "<strong>${search}</strong>"</div>`;
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  renderTools(document.getElementById('globalSearch').value);
+}
+
+/* ============================================================
+   RENDER BLOG
+============================================================ */
+function renderBlog() {
+  document.getElementById('blog-grid').innerHTML = BLOG_POSTS.map(b => `
+    <div class="blog-card">
+      <div class="blog-emoji">${b.icon}</div>
+      <div style="margin-bottom:8px"><span class="pill pill-purple">${b.tag}</span></div>
+      <div class="blog-title">${b.title}</div>
+      <div class="blog-meta">${b.date} · ${b.time} read</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   TOOL CARD HTML
+============================================================ */
+function toolCardHTML(t) {
+  const c = CATS.find(x => x.id === t.cat) || CATS[0];
+  return `<div class="tool-card" onclick="openTool('${t.id}')">
+    <div class="tc-icon ${c.cls}">${t.icon}</div>
+    <div class="tc-name">${t.name}</div>
+    <div class="tc-desc">${t.desc}</div>
+    <div class="tc-footer">
+      <span class="pill ${c.pill}">${t.cat}</span>
+      ${t.hot ? '<span class="pill pill-hot">🔥 Hot</span>' : ''}
+    </div>
+    <div class="tc-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg></div>
+  </div>`;
+}
+
+/* ============================================================
+   OPEN TOOL
+============================================================ */
+function openTool(id) {
+  activeToolId = id;
+  const tool = TOOLS.find(t => t.id === id);
+  if (!tool) return;
+  document.getElementById('tool-render').innerHTML = buildToolPage(tool);
+  goPage('tool');
+  // post-render init
+  setTimeout(() => {
+    if (id === 'typing-test') initTyping();
+    if (id === 'color-pick')  initColorPicker();
+    if (id === 'html-prev')   previewHTML();
+    if (id === 'fancy-text')  genFancyText();
+    if (id === 'pass-gen')    generatePassword();
+    if (id === 'sci-calc')    renderCalc();
+    if (id === 'notes')       renderNotes();
+    if (id === 'habit')       renderHabits();
+    if (id === 'planner')     renderPlanner();
+    if (id === 'markdown')    updateMarkdown();
+    if (id === 'regex-test')  runRegex();
+  }, 50);
+}
+
+/* ============================================================
+   BUILD TOOL PAGE SHELL
+============================================================ */
+function buildToolPage(tool) {
+  const c = CATS.find(x => x.id === tool.cat) || CATS[0];
+  const related = TOOLS.filter(t => t.cat === tool.cat && t.id !== tool.id).slice(0, 4);
+  return `
+  <div class="tool-detail-wrap">
+    <button class="back-btn" onclick="goPage('tools')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+      Back to Tools
+    </button>
+    <div class="tool-hero">
+      <div class="tool-hero-icon ${c.cls}">${tool.icon}</div>
+      <div>
+        <h2>${tool.name}</h2>
+        <p>${tool.desc}</p>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill ${c.pill}">${tool.cat}</span>
+          ${tool.hot ? '<span class="pill pill-hot">🔥 Trending</span>' : ''}
+          <span class="pill" style="background:rgba(52,211,153,.1);color:var(--green)">✓ Free</span>
+        </div>
+      </div>
+    </div>
+    <div class="tool-body" id="tool-ui-body">${getToolUI(tool.id)}</div>
+    <div class="how-box">${getHowTo(tool.id)}</div>
+    ${related.length ? `
+    <div class="related-section">
+      <div class="sec-header"><div class="sec-title">Related Tools</div></div>
+      <div class="g4">${related.map(toolCardHTML).join('')}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+/* ============================================================
+   TOOL UIs
+============================================================ */
+function getToolUI(id) {
+  const map = {
+    // ── TEXT ──
+    'word-counter': `
+      <div class="field-group">
+        <label class="field-label">Enter or paste your text</label>
+        <textarea id="wc-in" rows="9" placeholder="Type or paste text here…" oninput="updateWC()"></textarea>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><span>Words</span><strong id="wc-w">0</strong></div>
+        <div class="stat-card"><span>Characters</span><strong id="wc-c">0</strong></div>
+        <div class="stat-card"><span>No Spaces</span><strong id="wc-ns">0</strong></div>
+        <div class="stat-card"><span>Sentences</span><strong id="wc-s">0</strong></div>
+        <div class="stat-card"><span>Paragraphs</span><strong id="wc-p">0</strong></div>
+        <div class="stat-card"><span>Read Time</span><strong id="wc-t">0 min</strong></div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('wc-in');updateWC()">Clear</button>
+        <button class="btn btn-primary btn-sm" onclick="copyVal('wc-in')">Copy Text</button>
+      </div>`,
+
+    'char-counter': `
+      <div class="field-group">
+        <label class="field-label">Enter text to count characters</label>
+        <textarea id="cc-in" rows="7" placeholder="Type or paste text here…" oninput="updateCC()"></textarea>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><span>With Spaces</span><strong id="cc-ws">0</strong></div>
+        <div class="stat-card"><span>Without Spaces</span><strong id="cc-ns">0</strong></div>
+        <div class="stat-card"><span>Letters Only</span><strong id="cc-l">0</strong></div>
+        <div class="stat-card"><span>Numbers</span><strong id="cc-n">0</strong></div>
+        <div class="stat-card"><span>Special</span><strong id="cc-sp">0</strong></div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('cc-in');updateCC()">Clear</button>
+      </div>`,
+
+    'text-case': `
+      <div class="field-group">
+        <label class="field-label">Input Text</label>
+        <textarea id="tc-in" rows="5" placeholder="Enter text to convert…"></textarea>
+      </div>
+      <div class="action-row mb16">
+        <button class="btn btn-ghost btn-sm" onclick="doCase('upper')">UPPERCASE</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('lower')">lowercase</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('title')">Title Case</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('sentence')">Sentence case</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('camel')">camelCase</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('snake')">snake_case</button>
+        <button class="btn btn-ghost btn-sm" onclick="doCase('kebab')">kebab-case</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Output</label>
+        <div class="output-box" id="tc-out" style="min-height:80px">Your converted text appears here…</div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary btn-sm" onclick="copyEl('tc-out')">Copy</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('tc-in');setEl('tc-out','Your converted text appears here…')">Clear</button>
+      </div>`,
+
+    'remove-dupes': `
+      <div class="field-group">
+        <label class="field-label">Input — one item per line</label>
+        <textarea id="rd-in" rows="8" placeholder="apple&#10;banana&#10;apple&#10;cherry&#10;banana">apple
+banana
+apple
+cherry
+banana
+orange
+cherry</textarea>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer"><input type="checkbox" id="rd-trim" checked> Trim whitespace</label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer"><input type="checkbox" id="rd-case"> Case-insensitive</label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer"><input type="checkbox" id="rd-empty" checked> Remove empty lines</label>
+      </div>
+      <button class="btn btn-primary mb16" onclick="removeDuplicates()">Remove Duplicates</button>
+      <div class="field-group">
+        <label class="field-label">Output</label>
+        <div class="output-box" id="rd-out" style="min-height:80px"></div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" onclick="copyEl('rd-out')">Copy</button>
+      </div>`,
+
+    'pass-gen': `
+      <div class="field-group">
+        <label class="field-label">Password Length: <strong id="pg-len-lbl">16</strong></label>
+        <input type="range" min="4" max="128" value="16" id="pg-len" oninput="document.getElementById('pg-len-lbl').textContent=this.value;generatePassword()">
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="pg-upper" checked onchange="generatePassword()"> Uppercase (A–Z)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="pg-lower" checked onchange="generatePassword()"> Lowercase (a–z)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="pg-nums" checked onchange="generatePassword()"> Numbers (0–9)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="pg-syms" onchange="generatePassword()"> Symbols (!@#…)</label>
+      </div>
+      <div id="pg-out" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:16px 18px;font-family:monospace;font-size:19px;letter-spacing:1.5px;word-break:break-all;min-height:58px">—</div>
+      <div id="pg-strength" style="margin-top:10px"></div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="generatePassword()">🔄 New Password</button>
+        <button class="btn btn-ghost btn-sm" onclick="copyEl('pg-out')">Copy</button>
+      </div>`,
+
+    'lorem': `
+      <div class="row mb16">
+        <div class="col field-group">
+          <label class="field-label">Amount</label>
+          <input type="number" id="li-count" value="3" min="1" max="50">
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Type</label>
+          <select id="li-type">
+            <option value="paragraphs">Paragraphs</option>
+            <option value="sentences">Sentences</option>
+            <option value="words">Words</option>
+            <option value="lists">Bullet Lists</option>
+          </select>
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Starting with</label>
+          <select id="li-start">
+            <option value="lorem">Lorem ipsum…</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary mb16" onclick="generateLorem()">Generate Lorem Ipsum</button>
+      <div class="output-box" id="li-out" style="min-height:160px;white-space:pre-wrap">Click Generate to create placeholder text…</div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" onclick="copyEl('li-out')">Copy</button>
+      </div>`,
+
+    'fancy-text': `
+      <div class="field-group">
+        <label class="field-label">Enter your text</label>
+        <input type="text" id="ft-in" value="StudyAIHub" oninput="genFancyText()" placeholder="Type something…">
+      </div>
+      <div id="ft-results" style="display:flex;flex-direction:column;gap:10px;margin-top:18px"></div>`,
+
+    'markdown': `
+      <div class="row">
+        <div class="col field-group">
+          <label class="field-label">Markdown Input</label>
+          <textarea id="md-in" rows="14" oninput="updateMarkdown()" style="font-family:monospace;font-size:13px" placeholder="# Hello World&#10;&#10;**Bold**, *italic*, \`code\`&#10;&#10;- Item 1&#10;- Item 2"># StudyAIHub
+## Free Online Tools
+
+**Bold text**, *italic text*, and \`inline code\`.
+
+- Word Counter
+- JSON Formatter  
+- Typing Speed Test
+
+> This is a blockquote
+
+\`\`\`
+code block here
+\`\`\`
+
+[Visit us](https://studyaihub.com)</textarea>
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Preview</label>
+          <div id="md-out" style="background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:16px;min-height:320px;font-size:14px;line-height:1.7;overflow:auto"></div>
+        </div>
+      </div>`,
+
+    // ── IMAGE ──
+    'img-compress': `
+      <div style="background:rgba(45,212,191,.07);border:1px dashed rgba(45,212,191,.3);border-radius:var(--r2);padding:36px;text-align:center;margin-bottom:18px;cursor:pointer" onclick="document.getElementById('ic-file').click()">
+        <div style="font-size:36px;margin-bottom:10px">🖼️</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px">Drop image here or click to upload</div>
+        <div style="font-size:13px;color:var(--muted)">Supports JPG, PNG, WebP, GIF</div>
+        <input type="file" id="ic-file" accept="image/*" style="display:none" onchange="compressImage(this)">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Quality: <strong id="ic-q-lbl">80</strong>%</label>
+        <input type="range" min="1" max="100" value="80" id="ic-quality" oninput="document.getElementById('ic-q-lbl').textContent=this.value">
+      </div>
+      <div id="ic-result"></div>`,
+
+    'qr-code': `
+      <div class="field-group">
+        <label class="field-label">Enter URL or text</label>
+        <input type="text" id="qr-in" value="https://studyaihub.com" placeholder="https://example.com or any text">
+      </div>
+      <div class="row mb16">
+        <div class="col field-group">
+          <label class="field-label">Size</label>
+          <select id="qr-size"><option value="150">150×150</option><option value="200" selected>200×200</option><option value="300">300×300</option><option value="400">400×400</option></select>
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Color</label>
+          <input type="color" id="qr-color" value="#000000" style="height:42px">
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Background</label>
+          <input type="color" id="qr-bg" value="#ffffff" style="height:42px">
+        </div>
+      </div>
+      <button class="btn btn-primary mb16" onclick="generateQR()">Generate QR Code</button>
+      <div id="qr-result" style="text-align:center"></div>`,
+
+    'jpg-png': fileConvertUI('JPG → PNG', 'jpg-png', 'image/jpeg', 'PNG'),
+    'png-jpg': fileConvertUI('PNG → JPG', 'png-jpg', 'image/png', 'JPG'),
+    'resize-img': `
+      <div style="background:rgba(45,212,191,.07);border:1px dashed rgba(45,212,191,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('ri-file').click()">
+        <div style="font-size:32px;margin-bottom:8px">📐</div>
+        <div style="font-size:14px;font-weight:600">Click to upload image</div>
+        <input type="file" id="ri-file" accept="image/*" style="display:none" onchange="loadImagePreview('ri-file','ri-preview')">
+      </div>
+      <div id="ri-preview"></div>
+      <div class="row mb16">
+        <div class="col field-group"><label class="field-label">Width (px)</label><input type="number" id="ri-w" placeholder="800" value="800"></div>
+        <div class="col field-group"><label class="field-label">Height (px)</label><input type="number" id="ri-h" placeholder="600" value="600"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;margin-bottom:16px"><input type="checkbox" id="ri-aspect" checked> Maintain aspect ratio</label>
+      <button class="btn btn-primary" onclick="resizeImage()">Resize Image</button>
+      <div id="ri-result" class="mt16"></div>`,
+
+    'blur-img': `
+      <div style="background:rgba(96,165,250,.07);border:1px dashed rgba(96,165,250,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('bl-file').click()">
+        <div style="font-size:32px;margin-bottom:8px">💭</div>
+        <div style="font-size:14px;font-weight:600">Click to upload image</div>
+        <input type="file" id="bl-file" accept="image/*" style="display:none" onchange="loadBlurImage()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Blur Intensity: <strong id="bl-v-lbl">5</strong>px</label>
+        <input type="range" min="1" max="30" value="5" id="bl-val" oninput="document.getElementById('bl-v-lbl').textContent=this.value;applyBlur()">
+      </div>
+      <div id="bl-result"></div>`,
+
+    // ── PDF ──
+    'merge-pdf': `
+      <div style="background:rgba(251,191,36,.07);border:1px dashed rgba(251,191,36,.3);border-radius:var(--r2);padding:36px;text-align:center;margin-bottom:18px;cursor:pointer" onclick="document.getElementById('mp-files').click()">
+        <div style="font-size:36px;margin-bottom:10px">📎</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px">Select multiple PDF files</div>
+        <div style="font-size:13px;color:var(--muted)">Hold Ctrl/Cmd to select multiple files</div>
+        <input type="file" id="mp-files" accept=".pdf" multiple style="display:none" onchange="listPDFs('mp-files','mp-list')">
+      </div>
+      <div id="mp-list"></div>
+      <div id="mp-action"></div>`,
+
+    'split-pdf': `
+      <div style="background:rgba(251,191,36,.07);border:1px dashed rgba(251,191,36,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('sp-file').click()">
+        <div style="font-size:36px;margin-bottom:8px">✂️</div>
+        <div style="font-size:14px;font-weight:600">Click to upload PDF</div>
+        <input type="file" id="sp-file" accept=".pdf" style="display:none" onchange="showPDFInfo('sp-file','sp-info')">
+      </div>
+      <div id="sp-info"></div>`,
+
+    'compress-pdf': `
+      <div style="background:rgba(251,191,36,.07);border:1px dashed rgba(251,191,36,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('cp-file').click()">
+        <div style="font-size:36px;margin-bottom:8px">🗜️</div>
+        <div style="font-size:14px;font-weight:600">Click to upload PDF to compress</div>
+        <input type="file" id="cp-file" accept=".pdf" style="display:none" onchange="showPDFInfo('cp-file','cp-info')">
+      </div>
+      <div id="cp-info"></div>`,
+
+    'pdf-word': `
+      <div style="background:rgba(251,191,36,.07);border:1px dashed rgba(251,191,36,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('pw-file').click()">
+        <div style="font-size:36px;margin-bottom:8px">📝</div>
+        <div style="font-size:14px;font-weight:600">Click to upload PDF</div>
+        <div style="font-size:13px;color:var(--muted)">Will be converted to Word (.docx)</div>
+        <input type="file" id="pw-file" accept=".pdf" style="display:none" onchange="showPDFInfo('pw-file','pw-info')">
+      </div>
+      <div id="pw-info"></div>`,
+
+    'word-pdf': `
+      <div style="background:rgba(251,191,36,.07);border:1px dashed rgba(251,191,36,.3);border-radius:var(--r2);padding:28px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="document.getElementById('wp-file').click()">
+        <div style="font-size:36px;margin-bottom:8px">📄</div>
+        <div style="font-size:14px;font-weight:600">Click to upload Word document</div>
+        <div style="font-size:13px;color:var(--muted)">Supports .doc and .docx</div>
+        <input type="file" id="wp-file" accept=".doc,.docx" style="display:none" onchange="showPDFInfo('wp-file','wp-info')">
+      </div>
+      <div id="wp-info"></div>`,
+
+    // ── DEV ──
+    'json-fmt': `
+      <div class="field-group">
+        <label class="field-label">Paste JSON</label>
+        <textarea id="jf-in" rows="8" style="font-family:monospace;font-size:13px" placeholder='{"name":"John","age":30,"hobbies":["coding","reading"]}'></textarea>
+      </div>
+      <div class="action-row mb16">
+        <button class="btn btn-primary" onclick="fmtJSON()">✨ Format</button>
+        <button class="btn btn-ghost btn-sm" onclick="minJSON()">Minify</button>
+        <button class="btn btn-ghost btn-sm" onclick="sortJSON()">Sort Keys</button>
+        <button class="btn btn-ghost btn-sm" onclick="valJSON()">Validate</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('jf-in');setEl('jf-out','')">Clear</button>
+      </div>
+      <label class="field-label">Output</label>
+      <div class="code-box" id="jf-out" style="min-height:120px"></div>
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" onclick="copyEl('jf-out')">Copy</button>
+        <span id="jf-status" style="font-size:13px;padding:6px 0"></span>
+      </div>`,
+
+    'base64': `
+      <div class="tabs">
+        <button class="tab-btn active" id="b64-enc-tab" onclick="setB64('encode')">Encode Text → Base64</button>
+        <button class="tab-btn" id="b64-dec-tab" onclick="setB64('decode')">Decode Base64 → Text</button>
+        <button class="tab-btn" id="b64-img-tab" onclick="setB64('image')">Image → Base64</button>
+      </div>
+      <div id="b64-enc-ui">
+        <div class="field-group"><label class="field-label">Text to Encode</label><textarea id="b64-text" rows="5" placeholder="Enter text to encode in Base64…"></textarea></div>
+        <button class="btn btn-primary mb16" onclick="doBase64Encode()">Encode</button>
+        <div class="output-box" id="b64-out" style="min-height:80px;font-family:monospace;font-size:13px"></div>
+        <div class="action-row"><button class="btn btn-ghost btn-sm" onclick="copyEl('b64-out')">Copy</button></div>
+      </div>
+      <div id="b64-dec-ui" style="display:none">
+        <div class="field-group"><label class="field-label">Base64 to Decode</label><textarea id="b64-b64text" rows="5" placeholder="Enter Base64 string to decode…" style="font-family:monospace;font-size:13px"></textarea></div>
+        <button class="btn btn-primary mb16" onclick="doBase64Decode()">Decode</button>
+        <div class="output-box" id="b64-dec-out" style="min-height:80px"></div>
+        <div class="action-row"><button class="btn btn-ghost btn-sm" onclick="copyEl('b64-dec-out')">Copy</button></div>
+      </div>
+      <div id="b64-img-ui" style="display:none">
+        <div style="border:1px dashed var(--border2);border-radius:var(--r2);padding:28px;text-align:center;cursor:pointer;margin-bottom:16px" onclick="document.getElementById('b64-img-file').click()">
+          <div style="font-size:28px;margin-bottom:8px">🖼️</div><div>Click to upload image</div>
+          <input type="file" id="b64-img-file" accept="image/*" style="display:none" onchange="imageToBase64()">
+        </div>
+        <div class="output-box" id="b64-img-out" style="min-height:60px;font-family:monospace;font-size:11px;word-break:break-all"></div>
+        <div class="action-row"><button class="btn btn-ghost btn-sm" onclick="copyEl('b64-img-out')">Copy</button></div>
+      </div>`,
+
+    'regex-test': `
+      <div class="row mb16">
+        <div class="col field-group">
+          <label class="field-label">Regular Expression</label>
+          <input type="text" id="re-pat" value="\\b\\w{4}\\b" placeholder="Enter regex pattern…" oninput="runRegex()">
+        </div>
+        <div class="col field-group" style="max-width:180px">
+          <label class="field-label">Flags</label>
+          <div style="display:flex;gap:10px;padding-top:10px">
+            <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer"><input type="checkbox" id="re-g" checked onchange="runRegex()"> g</label>
+            <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer"><input type="checkbox" id="re-i" onchange="runRegex()"> i</label>
+            <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer"><input type="checkbox" id="re-m" onchange="runRegex()"> m</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Test String</label>
+        <textarea id="re-str" rows="5" oninput="runRegex()" placeholder="Enter text to test the regex against…">The quick brown fox jumps over the lazy dog</textarea>
+      </div>
+      <div id="re-result"></div>
+      <div class="field-group mt12">
+        <label class="field-label">Highlighted Matches</label>
+        <div id="re-highlight" class="output-box" style="min-height:60px"></div>
+      </div>`,
+
+    'color-pick': `
+      <div class="row">
+        <div class="col">
+          <div class="field-group">
+            <label class="field-label">Color Picker</label>
+            <input type="color" id="cp-picker" value="#7c6dfa" onchange="syncColor('picker')" oninput="syncColor('picker')">
+          </div>
+          <div id="cp-swatch" style="width:100%;height:100px;border-radius:var(--r2);margin-bottom:12px;border:1px solid var(--border2);transition:background .15s;background:#7c6dfa"></div>
+          <div id="cp-shades" class="swatch-grid"></div>
+        </div>
+        <div class="col">
+          <div class="field-group">
+            <label class="field-label">HEX</label>
+            <input type="text" id="cp-hex" value="#7c6dfa" oninput="syncColor('hex')" style="font-family:monospace">
+          </div>
+          <div class="field-group">
+            <label class="field-label">RGB</label>
+            <input type="text" id="cp-rgb" value="rgb(124, 109, 250)" oninput="syncColor('rgb')" style="font-family:monospace;font-size:13px">
+          </div>
+          <div class="field-group">
+            <label class="field-label">HSL</label>
+            <input type="text" id="cp-hsl" readonly style="font-family:monospace;font-size:13px">
+          </div>
+          <div class="field-group">
+            <label class="field-label">CSS Variable</label>
+            <input type="text" id="cp-css" readonly style="font-family:monospace;font-size:12px">
+          </div>
+          <div class="action-row">
+            <button class="btn btn-ghost btn-sm" onclick="copyEl('cp-hex')">Copy HEX</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyEl('cp-rgb')">Copy RGB</button>
+          </div>
+        </div>
+      </div>`,
+
+    'code-min': `
+      <div class="tabs">
+        <button class="tab-btn active" id="cm-html-tab" onclick="setCMTab('html')">HTML</button>
+        <button class="tab-btn" id="cm-css-tab" onclick="setCMTab('css')">CSS</button>
+        <button class="tab-btn" id="cm-js-tab" onclick="setCMTab('js')">JavaScript</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Paste code to minify</label>
+        <textarea id="cm-in" rows="9" style="font-family:monospace;font-size:13px" placeholder="Paste your code here…"></textarea>
+      </div>
+      <div class="action-row mb16">
+        <button class="btn btn-primary" onclick="minifyCode()">⚡ Minify</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('cm-in');setEl('cm-out','')">Clear</button>
+      </div>
+      <label class="field-label">Minified Output <span id="cm-savings" class="text-green" style="font-size:12px"></span></label>
+      <div class="code-box" id="cm-out" style="min-height:80px"></div>
+      <div class="action-row"><button class="btn btn-ghost btn-sm" onclick="copyEl('cm-out')">Copy</button></div>`,
+
+    'html-prev': `
+      <div class="row">
+        <div class="col field-group">
+          <label class="field-label">HTML Code</label>
+          <textarea id="hp-in" rows="14" style="font-family:monospace;font-size:13px" oninput="previewHTML()" placeholder="<h1>Hello World</h1>"><h1 style="color:#7c6dfa;font-family:sans-serif">Hello, StudyAIHub! 🚀</h1>
+<p style="color:#888;font-family:sans-serif">Edit this HTML to see the live preview update.</p>
+<button onclick="this.textContent='Clicked! ✓'" style="background:#7c6dfa;color:white;border:none;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:15px">Click Me!</button>
+<hr>
+<ul style="font-family:sans-serif;color:#555">
+  <li>Word Counter</li>
+  <li>JSON Formatter</li>
+  <li>BMI Calculator</li>
+</ul></textarea>
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Live Preview</label>
+          <iframe id="hp-frame" style="width:100%;height:328px;background:#fff;border:1px solid var(--border2);border-radius:var(--r2)" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>`,
+
+    'uuid-gen': `
+      <div class="field-group">
+        <label class="field-label">Generated UUID v4</label>
+        <div class="output-box mono" id="uuid-out" style="font-size:16px;letter-spacing:.5px"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Bulk Generate: <strong id="uuid-cnt-lbl">5</strong> UUIDs</label>
+        <input type="range" min="1" max="50" value="5" id="uuid-cnt" oninput="document.getElementById('uuid-cnt-lbl').textContent=this.value">
+      </div>
+      <div class="action-row mb16">
+        <button class="btn btn-primary" onclick="genUUID()">Generate</button>
+        <button class="btn btn-ghost btn-sm" onclick="genBulkUUID()">Bulk Generate</button>
+        <button class="btn btn-ghost btn-sm" onclick="copyEl('uuid-out')">Copy</button>
+      </div>
+      <div class="output-box mono" id="uuid-bulk-out" style="min-height:60px;font-size:12px;display:none"></div>`,
+
+    // ── CALCULATORS ──
+    'age-calc': `
+      <div class="row mb16">
+        <div class="col field-group">
+          <label class="field-label">Date of Birth</label>
+          <input type="date" id="ac-dob" value="${new Date(Date.now()-9e11).toISOString().split('T')[0]}">
+        </div>
+        <div class="col field-group">
+          <label class="field-label">Calculate Age On</label>
+          <input type="date" id="ac-to" value="${new Date().toISOString().split('T')[0]}">
+        </div>
+      </div>
+      <button class="btn btn-primary mb16" onclick="calcAge()">Calculate Age</button>
+      <div id="ac-result"></div>`,
+
+    'bmi-calc': `
+      <div class="tabs">
+        <button class="tab-btn active" id="bmi-m-tab" onclick="setBMIUnit('metric')">Metric (kg/cm)</button>
+        <button class="tab-btn" id="bmi-i-tab" onclick="setBMIUnit('imperial')">Imperial (lbs/ft)</button>
+      </div>
+      <div id="bmi-metric-ui">
+        <div class="row mb16">
+          <div class="col field-group"><label class="field-label">Weight (kg)</label><input type="number" id="bmi-kg" value="70" min="1"></div>
+          <div class="col field-group"><label class="field-label">Height (cm)</label><input type="number" id="bmi-cm" value="175" min="1"></div>
+        </div>
+      </div>
+      <div id="bmi-imperial-ui" style="display:none">
+        <div class="row mb16">
+          <div class="col field-group"><label class="field-label">Weight (lbs)</label><input type="number" id="bmi-lbs" value="154" min="1"></div>
+          <div class="col field-group"><label class="field-label">Height (ft)</label><input type="number" id="bmi-ft" value="5" min="1"></div>
+          <div class="col field-group"><label class="field-label">Height (in)</label><input type="number" id="bmi-in" value="9" min="0" max="11"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary mb16" onclick="calcBMI()">Calculate BMI</button>
+      <div id="bmi-result"></div>`,
+
+    'pct-calc': `
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setPctMode('basic',this)">X% of Y</button>
+        <button class="tab-btn" onclick="setPctMode('change',this)">% Change</button>
+        <button class="tab-btn" onclick="setPctMode('what',this)">X is what % of Y</button>
+        <button class="tab-btn" onclick="setPctMode('discount',this)">Discount</button>
+      </div>
+      <div id="pct-ui"></div>`,
+
+    'gpa-calc': `
+      <div id="gpa-courses"></div>
+      <button class="btn btn-ghost btn-sm mt12 mb16" onclick="addGPACourse()">+ Add Course</button>
+      <button class="btn btn-primary mb16" onclick="calcGPA()">Calculate GPA</button>
+      <div id="gpa-result"></div>`,
+
+    'emi-calc': `
+      <div class="row mb16">
+        <div class="col field-group"><label class="field-label">Principal Amount (₹)</label><input type="number" id="emi-p" value="500000" min="1"></div>
+        <div class="col field-group"><label class="field-label">Annual Interest Rate (%)</label><input type="number" id="emi-r" value="8.5" min="0.1" step="0.1"></div>
+        <div class="col field-group"><label class="field-label">Loan Tenure (Months)</label><input type="number" id="emi-n" value="60" min="1"></div>
+      </div>
+      <button class="btn btn-primary mb16" onclick="calcEMI()">Calculate EMI</button>
+      <div id="emi-result"></div>`,
+
+    'sci-calc': `
+      <div class="calc-display">
+        <div class="calc-expr" id="calc-expr"></div>
+        <div class="calc-val" id="calc-val">0</div>
+      </div>
+      <div class="calc-grid" id="calc-grid"></div>`,
+
+    'tip-calc': `
+      <div class="row mb16">
+        <div class="col field-group"><label class="field-label">Bill Amount ($)</label><input type="number" id="tip-bill" value="50" min="0" oninput="calcTip()"></div>
+        <div class="col field-group"><label class="field-label">Tip (%)</label><input type="number" id="tip-pct" value="18" min="0" max="100" oninput="calcTip()"></div>
+        <div class="col field-group"><label class="field-label">Split Between</label><input type="number" id="tip-split" value="2" min="1" oninput="calcTip()"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        ${[10,15,18,20,25].map(p=>`<button class="btn btn-ghost btn-sm" onclick="document.getElementById('tip-pct').value=${p};calcTip()">${p}%</button>`).join('')}
+      </div>
+      <div id="tip-result"></div>`,
+
+    // ── PRODUCTIVITY ──
+    'typing-test': `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px">
+        <div class="stats-row" style="margin:0">
+          <div class="stat-card"><span>WPM</span><strong id="tt-wpm">0</strong></div>
+          <div class="stat-card"><span>Accuracy</span><strong id="tt-acc">—</strong></div>
+          <div class="stat-card"><span>Time Left</span><strong id="tt-time">60s</strong></div>
+          <div class="stat-card"><span>Errors</span><strong id="tt-err">0</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="tt-dur" onchange="resetTyping()" style="width:auto;padding:8px 12px">
+            <option value="30">30s</option><option value="60" selected>60s</option><option value="120">120s</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="resetTyping()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="typing-display" id="tt-text" onclick="document.getElementById('tt-hidden').focus()"></div>
+      <input id="tt-hidden" type="text" style="opacity:0;position:fixed;top:-9999px" oninput="handleTyping(event)">
+      <div class="progress-track mt12"><div class="progress-fill" id="tt-prog" style="background:var(--accent);width:100%"></div></div>
+      <div id="tt-done" style="display:none;text-align:center;padding:20px 0"></div>`,
+
+    'pomodoro': `
+      <div style="text-align:center;padding:8px 0">
+        <div class="tabs" style="max-width:340px;margin:0 auto 28px">
+          <button class="tab-btn active" id="pom-work-tab" onclick="setPom('work',this)">🎯 Work</button>
+          <button class="tab-btn" id="pom-short-tab" onclick="setPom('short',this)">☕ Short Break</button>
+          <button class="tab-btn" id="pom-long-tab" onclick="setPom('long',this)">🌙 Long Break</button>
+        </div>
+        <div class="pom-time" id="pom-display">25:00</div>
+        <div class="pom-label" id="pom-lbl">Focus Session — Stay focused!</div>
+        <div class="pom-btns">
+          <button class="btn btn-primary" id="pom-btn" onclick="togglePom()">▶ Start</button>
+          <button class="btn btn-ghost" onclick="resetPom()">↺ Reset</button>
+        </div>
+        <div style="margin-top:20px;font-size:13px;color:var(--muted)">Sessions completed today: <strong id="pom-count">0</strong></div>
+      </div>`,
+
+    'notes': `
+      <div class="row mb16">
+        <div class="col field-group"><label class="field-label">Title</label><input type="text" id="note-title" placeholder="Note title…"></div>
+        <div class="col field-group" style="max-width:160px">
+          <label class="field-label">Color</label>
+          <select id="note-color">
+            <option value="">Default</option><option value="rgba(124,109,250,.15)">Purple</option>
+            <option value="rgba(45,212,191,.12)">Teal</option><option value="rgba(251,191,36,.12)">Amber</option>
+            <option value="rgba(248,113,113,.12)">Red</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group"><label class="field-label">Content</label><textarea id="note-body" rows="7" placeholder="Write your note here…"></textarea></div>
+      <div class="action-row mb16">
+        <button class="btn btn-primary" onclick="saveNote()">💾 Save Note</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearEl('note-title');clearEl('note-body')">Clear</button>
+      </div>
+      <div id="notes-list"></div>`,
+
+    'habit': `
+      <div class="row mb16">
+        <div class="col field-group"><label class="field-label">New Habit</label><input type="text" id="habit-name" placeholder="e.g. Exercise 30 min" onkeydown="if(event.key==='Enter')addHabit()"></div>
+        <div class="col field-group" style="max-width:140px;display:flex;align-items:flex-end">
+          <button class="btn btn-primary" style="width:100%;margin-bottom:0" onclick="addHabit()">+ Add</button>
+        </div>
+      </div>
+      <div id="habits-list"></div>`,
+
+    'planner': `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <strong style="font-size:16px" id="plan-date-lbl"></strong>
+        <button class="btn btn-primary btn-sm" onclick="addPlanItem()">+ Add Task</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearDone()">Clear Done</button>
+      </div>
+      <div id="planner-list"></div>`,
+
+    'focus-timer': `
+      <div style="text-align:center;padding:12px 0">
+        <div class="field-group" style="max-width:260px;margin:0 auto 20px">
+          <label class="field-label">Duration (minutes)</label>
+          <input type="number" id="ft-min" value="25" min="1" max="120">
+        </div>
+        <div class="pom-time" id="ft-display">25:00</div>
+        <div class="pom-label" id="ft-lbl">Ready to focus?</div>
+        <div style="display:flex;gap:12px;justify-content:center">
+          <button class="btn btn-primary" id="ft-btn" onclick="toggleFocus()">▶ Start</button>
+          <button class="btn btn-ghost" onclick="resetFocus()">↺ Reset</button>
+        </div>
+        <div class="progress-track" style="max-width:320px;margin:20px auto 0"><div class="progress-fill" id="ft-prog" style="background:var(--teal);width:100%"></div></div>
+      </div>`,
+
+    // ── VIDEO/AUDIO ──
+    'voice-rec': `
+      <div style="text-align:center;padding:20px 0">
+        <div id="vr-status" style="font-size:48px;margin-bottom:16px">🎙️</div>
+        <div id="vr-lbl" style="font-size:16px;font-weight:600;margin-bottom:8px">Ready to Record</div>
+        <div id="vr-time" style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent2);margin-bottom:24px">00:00</div>
+        <div style="display:flex;gap:12px;justify-content:center">
+          <button class="btn btn-primary" id="vr-btn" onclick="toggleRecording()">🔴 Start Recording</button>
+          <button class="btn btn-ghost btn-sm" id="vr-stop" onclick="stopRecording()" style="display:none">⏹ Stop</button>
+        </div>
+        <div id="vr-result" class="mt16"></div>
+      </div>`,
+
+    'vid-audio': fileUploadUI('🎬','Upload Video File','vid-audio-file','video/*','Extract Audio'),
+    'mp4-mp3':   fileUploadUI('📹','Upload MP4 File','mp4-mp3-file','video/mp4','Convert to MP3'),
+    'vid-comp':  fileUploadUI('🗜️','Upload Video to Compress','vid-comp-file','video/*','Compress Video'),
+    'audio-trim':fileUploadUI('✂️','Upload Audio File','audio-trim-file','audio/*','Trim Audio'),
+    'subtitles': fileUploadUI('💬','Upload Video for Subtitles','subtitles-file','video/*','Generate Subtitles'),
+    'bg-remove': fileUploadUI('🎭','Upload Image for Background Removal','bg-remove-file','image/*','Remove Background (AI)'),
+    'crop-img':  fileUploadUI('✂️','Upload Image to Crop','crop-file','image/*','Crop Image'),
+
+    // ── AI TOOLS ──
+    'ai-para':    aiUI('Paraphraser','Enter text to paraphrase (min 10 words)…','Paraphrase with AI'),
+    'ai-summ':    aiUI('Summarizer','Paste article or long text to summarize…','Summarize Now'),
+    'ai-caption': aiUI('Caption Generator','Describe the image or topic for captions…','Generate Captions'),
+    'ai-hashtag': aiUI('Hashtag Generator','Enter your post topic or niche…','Generate Hashtags'),
+    'ai-notes':   aiUI('Study Notes','Paste lecture notes or textbook content…','Generate Study Notes'),
+    'ai-resume':  aiUI('Resume Builder','Describe your experience, skills and target role…','Build Resume'),
+    'ai-email':   aiUI('Email Writer','Describe the purpose, recipient and tone…','Write Email'),
+    'ai-upscale': `
+      <div style="background:rgba(124,109,250,.08);border:1px dashed rgba(124,109,250,.3);border-radius:var(--r2);padding:28px;text-align:center;cursor:pointer;margin-bottom:16px" onclick="document.getElementById('aiu-file').click()">
+        <div style="font-size:36px;margin-bottom:8px">🔍</div>
+        <div style="font-size:14px;font-weight:600">Upload image to upscale (AI 4×)</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px">Supports JPG, PNG up to 5MB</div>
+        <input type="file" id="aiu-file" accept="image/*" style="display:none" onchange="showUpscalePreview()">
+      </div>
+      <div id="aiu-result"></div>`,
+  };
+  return map[id] || `<div style="text-align:center;padding:48px;color:var(--muted)"><div style="font-size:56px;margin-bottom:16px">🔧</div><div style="font-size:16px;font-weight:600;margin-bottom:6px">Tool ready</div><div style="font-size:14px">This tool interface is loading…</div></div>`;
+}
+
+function fileConvertUI(label, id, accept, to) {
+  return `
+    <div style="border:1px dashed var(--border2);border-radius:var(--r2);padding:28px;text-align:center;cursor:pointer;margin-bottom:16px" onclick="document.getElementById('${id}-file').click()">
+      <div style="font-size:36px;margin-bottom:8px">🔄</div>
+      <div style="font-size:14px;font-weight:600">${label}</div>
+      <div style="font-size:13px;color:var(--muted)">Click to upload</div>
+      <input type="file" id="${id}-file" accept="${accept}" style="display:none" onchange="showConvertPreview('${id}','${to}')">
+    </div>
+    <div id="${id}-result"></div>`;
+}
+
+function fileUploadUI(icon, label, id, accept, btnText) {
+  return `
+    <div style="border:1px dashed var(--border2);border-radius:var(--r2);padding:36px;text-align:center;cursor:pointer;margin-bottom:20px" onclick="document.getElementById('${id}').click()">
+      <div style="font-size:40px;margin-bottom:10px">${icon}</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:4px">${label}</div>
+      <div style="font-size:13px;color:var(--muted)">Click to browse files</div>
+      <input type="file" id="${id}" accept="${accept}" style="display:none" onchange="showFileLoaded('${id}','${btnText}')">
+    </div>
+    <div id="${id}-result"></div>`;
+}
+
+function aiUI(label, placeholder, btn) {
+  return `
+    <div style="background:rgba(124,109,250,.09);border:1px solid rgba(124,109,250,.2);border-radius:var(--r2);padding:10px 14px;font-size:13px;color:var(--accent2);margin-bottom:18px">
+      ✨ <strong>AI-Powered</strong> — Connect your API key in <code style="background:rgba(124,109,250,.15);padding:1px 6px;border-radius:4px">.env</code> to enable live results
+    </div>
+    <div class="field-group">
+      <label class="field-label">AI ${label}</label>
+      <textarea id="ai-in" rows="7" placeholder="${placeholder}"></textarea>
+    </div>
+    <button class="btn btn-primary mb16" onclick="runAITool(this,'${btn}')">✨ ${btn}</button>
+    <div class="output-box" id="ai-out" style="min-height:100px;color:var(--muted2)">AI output will appear here…</div>
+    <div class="action-row mt12">
+      <button class="btn btn-ghost btn-sm" onclick="copyEl('ai-out')">Copy</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearEl('ai-in');setEl('ai-out','AI output will appear here…')">Clear</button>
+    </div>`;
+}
+
+/* ============================================================
+   HOW-TO
+============================================================ */
+function getHowTo(id) {
+  const steps = {
+    'word-counter':  [['Paste or type text','Enter any text in the input above'],['View live stats','Words, characters, sentences update instantly as you type'],['Copy your text','Use the Copy button to copy text to clipboard']],
+    'json-fmt':      [['Paste your JSON','Paste raw or minified JSON in the input box'],['Click Format','JSON will be beautifully indented with syntax structure'],['Copy result','Copy the formatted JSON to use anywhere']],
+    'color-pick':    [['Use the color picker','Click the color swatch to open the native color picker'],['View all formats','HEX, RGB, HSL update instantly — click any to copy'],['Get shades','See 10 auto-generated shades of your color']],
+    'typing-test':   [['Click the text area','The typing area activates when you click it'],['Start typing','Type the words shown — green = correct, red = wrong'],['See your WPM','Results show at the end with full accuracy stats']],
+    'pomodoro':      [['Choose session type','Work, Short Break, or Long Break'],['Press Start','Timer counts down — stay focused!'],['Take your break','After 25 min work, take a 5 min break. Repeat!']],
+    'pass-gen':      [['Set length','Drag slider to choose password length (4–128 chars)'],['Choose characters','Select which character types to include'],['Generate & copy','Click Generate New, then Copy to clipboard']],
+    'bmi-calc':      [['Enter your weight','Input weight in kg (or lbs for imperial)'],['Enter height','Input height in cm (or feet/inches for imperial)'],['Calculate','Click Calculate — see BMI value and health category']],
+  };
+  const s = steps[id] || [['Fill in the inputs','Enter the required information above'],['Click the action button','Process with one click'],['Get your result','Copy, download or use the output instantly']];
+  return `<h3>How to Use</h3>` + s.map((st,i)=>`
+    <div class="how-step">
+      <div class="how-num">${i+1}</div>
+      <div class="how-txt"><strong>${st[0]}</strong> — ${st[1]}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   TOOL IMPLEMENTATIONS
+============================================================ */
+
+// ── Word Counter ──
+function updateWC() {
+  const t = document.getElementById('wc-in')?.value || '';
+  const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+  const chars = t.length;
+  const nosp  = t.replace(/\s/g,'').length;
+  const sents = (t.match(/[.!?]+/g)||[]).length;
+  const paras = t.trim() ? t.split(/\n\s*\n/).filter(p=>p.trim()).length || 1 : 0;
+  const rt    = Math.ceil(words/200);
+  setEl('wc-w', words); setEl('wc-c', chars); setEl('wc-ns', nosp);
+  setEl('wc-s', sents); setEl('wc-p', paras); setEl('wc-t', rt + ' min');
+}
+
+// ── Char Counter ──
+function updateCC() {
+  const t = document.getElementById('cc-in')?.value || '';
+  setEl('cc-ws', t.length);
+  setEl('cc-ns', t.replace(/\s/g,'').length);
+  setEl('cc-l',  (t.match(/[a-zA-Z]/g)||[]).length);
+  setEl('cc-n',  (t.match(/[0-9]/g)||[]).length);
+  setEl('cc-sp', (t.match(/[^a-zA-Z0-9\s]/g)||[]).length);
+}
+
+// ── Text Case ──
+function doCase(type) {
+  const t = document.getElementById('tc-in')?.value || '';
+  let o = t;
+  if (type==='upper')    o = t.toUpperCase();
+  else if(type==='lower') o = t.toLowerCase();
+  else if(type==='title') o = t.replace(/\w\S*/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());
+  else if(type==='sentence') o = t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+  else if(type==='camel') o = t.replace(/(?:^\w|[A-Z]|\b\w)/g,(w,i)=>i?w.toUpperCase():w.toLowerCase()).replace(/\s+/g,'');
+  else if(type==='snake') o = t.toLowerCase().replace(/\s+/g,'_');
+  else if(type==='kebab') o = t.toLowerCase().replace(/\s+/g,'-');
+  setEl('tc-out', o);
+}
+
+// ── Remove Duplicates ──
+function removeDuplicates() {
+  const raw   = document.getElementById('rd-in')?.value || '';
+  const trim  = document.getElementById('rd-trim')?.checked;
+  const ci    = document.getElementById('rd-case')?.checked;
+  const remE  = document.getElementById('rd-empty')?.checked;
+  let lines = raw.split('\n');
+  if (trim)  lines = lines.map(l=>l.trim());
+  if (remE)  lines = lines.filter(l=>l.length>0);
+  const seen = new Set();
+  const unique = lines.filter(l=>{ const k=ci?l.toLowerCase():l; if(seen.has(k))return false; seen.add(k);return true; });
+  setEl('rd-out', unique.join('\n'));
+  toast(`✅ Kept ${unique.length} unique lines (removed ${lines.length-unique.length})`);
+}
+
+// ── Password Generator ──
+function generatePassword() {
+  const len  = parseInt(document.getElementById('pg-len')?.value||16);
+  const up   = document.getElementById('pg-upper')?.checked;
+  const lo   = document.getElementById('pg-lower')?.checked;
+  const nu   = document.getElementById('pg-nums')?.checked;
+  const sy   = document.getElementById('pg-syms')?.checked;
+  let chars  = '';
+  if (up) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (lo) chars += 'abcdefghijklmnopqrstuvwxyz';
+  if (nu) chars += '0123456789';
+  if (sy) chars += '!@#$%^&*()-_=+[]{}|;:,.<>?';
+  if (!chars) chars = 'abcdefghijklmnopqrstuvwxyz';
+  let pw = '';
+  const arr = new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  arr.forEach(v => pw += chars[v % chars.length]);
+  setEl('pg-out', pw);
+  // Strength
+  let str = 0;
+  if (pw.length >= 8)  str++;
+  if (pw.length >= 14) str++;
+  if (/[A-Z]/.test(pw)) str++;
+  if (/[0-9]/.test(pw)) str++;
+  if (/[^a-zA-Z0-9]/.test(pw)) str++;
+  const labels = ['','Very Weak','Weak','Fair','Strong','Very Strong'];
+  const colors = ['','var(--red)','var(--red)','var(--amber)','var(--green)','var(--teal)'];
+  const el = document.getElementById('pg-strength');
+  if (el) el.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+    ${[1,2,3,4,5].map(i=>`<div style="flex:1;height:5px;border-radius:3px;background:${i<=str?colors[str]:'var(--bg4)'}"></div>`).join('')}
+    <span style="font-size:13px;color:${colors[str]};font-weight:600;white-space:nowrap">${labels[str]}</span>
+  </div>`;
+}
+
+// ── Lorem Ipsum ──
+const LOREM_WORDS = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+function lSentence(start=0) { const s=LOREM_WORDS.slice(start%LOREM_WORDS.length,(start+10+Math.floor(Math.random()*8))%LOREM_WORDS.length); return s.length<4?lSentence(start+3):s.map((w,i)=>i===0?w[0].toUpperCase()+w.slice(1):w).join(' ')+'.'; }
+function generateLorem() {
+  const count = parseInt(document.getElementById('li-count')?.value||3);
+  const type  = document.getElementById('li-type')?.value||'paragraphs';
+  const start = document.getElementById('li-start')?.value==='lorem';
+  let out = '';
+  if (type==='words') {
+    const w = start?['Lorem','ipsum',...LOREM_WORDS.slice(2,count)]:[...LOREM_WORDS].slice(0,count);
+    out = w.slice(0,count).join(' ');
+  } else if (type==='sentences') {
+    for(let i=0;i<count;i++) out += (i===0&&start?'Lorem ipsum dolor sit amet.':lSentence(i*11))+' ';
+  } else if (type==='lists') {
+    for(let i=0;i<count;i++) out += '• '+lSentence(i*7)+'\n';
+  } else {
+    for(let p=0;p<count;p++) {
+      let para='';
+      for(let s=0;s<4+Math.floor(Math.random()*3);s++) para+=lSentence(p*40+s*11)+' ';
+      if(p===0&&start) para='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '+para;
+      out += para.trim()+'\n\n';
+    }
+  }
+  setEl('li-out', out.trim());
+}
+
+// ── Fancy Text ──
+const FT_STYLES = [
+  {n:'𝗕𝗼𝗹𝗱 𝗦𝗮𝗻𝘀',  conv:c=>{const A='𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭';const a='𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇';const ua=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];const la=[...'abcdefghijklmnopqrstuvwxyz'];const ai=ua.indexOf(c);const bi=la.indexOf(c);return ai>=0?[...A][ai]:bi>=0?[...a][bi]:c}},
+  {n:'𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜', conv:c=>{const A='𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ';const a='𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫';const ua=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];const la=[...'abcdefghijklmnopqrstuvwxyz'];const ai=ua.indexOf(c);const bi=la.indexOf(c);return ai>=0?[...A][ai]:bi>=0?[...a][bi]:c}},
+  {n:'sᴍᴀʟʟ ᴄᴀᴘs', conv:c=>{const m={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};return m[c.toLowerCase()]||c.toUpperCase()}},
+  {n:'ɪtalic style', conv:c=>{const A='𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡';const a='𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻';const ua=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];const la=[...'abcdefghijklmnopqrstuvwxyz'];const ai=ua.indexOf(c);const bi=la.indexOf(c);return ai>=0?[...A][ai]:bi>=0?[...a][bi]:c}},
+  {n:'Ⓒⓘⓡⓒⓛⓔⓓ',    conv:c=>{const A='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ';const a='ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ';const ua=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];const la=[...'abcdefghijklmnopqrstuvwxyz'];const ai=ua.indexOf(c);const bi=la.indexOf(c);return ai>=0?[...A][ai]:bi>=0?[...a][bi]:c}},
+  {n:'T̲e̲x̲t̲ ̲U̲n̲d̲e̲r̲l̲i̲n̲e̲', conv:c=>c+'\u0332'},
+  {n:'T͓̽e͓̽x͓̽t͓̽ ̽G͓̽l͓̽i͓̽t͓̽c͓̽h͓̽', conv:c=>c+'\u0353\u033D'},
+];
+function genFancyText() {
+  const inp = document.getElementById('ft-in')?.value || 'StudyAIHub';
+  const el = document.getElementById('ft-results');
+  if (!el) return;
+  el.innerHTML = FT_STYLES.map(st => {
+    const out = [...inp].map(st.conv).join('');
+    return `<div style="background:var(--bg4);border-radius:var(--r2);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${st.n}</div>
+        <div style="font-size:20px;word-break:break-all">${out}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="copyText('${out.replace(/'/g,"\\'")}')">Copy</button>
+    </div>`;
+  }).join('');
+}
+
+// ── Markdown ──
+function updateMarkdown() {
+  const src = document.getElementById('md-in')?.value || '';
+  const out = document.getElementById('md-out');
+  if (!out) return;
+  // Simple markdown renderer
+  let html = src
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^### (.+)$/gm,'<h3 style="margin:.8em 0 .3em;color:var(--text)">$1</h3>')
+    .replace(/^## (.+)$/gm,'<h2 style="margin:.9em 0 .4em;color:var(--text)">$1</h2>')
+    .replace(/^# (.+)$/gm,'<h1 style="margin:.5em 0 .4em;color:var(--text);font-size:1.6em">$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/`([^`]+)`/g,'<code style="background:rgba(124,109,250,.15);padding:1px 6px;border-radius:4px;font-family:monospace;font-size:92%">$1</code>')
+    .replace(/```[\s\S]*?```/g,m=>`<pre style="background:var(--bg3);padding:12px;border-radius:8px;font-family:monospace;font-size:13px;overflow:auto;margin:.8em 0">${m.slice(3,-3).replace(/^[^\n]*\n/,'')}</pre>`)
+    .replace(/^\> (.+)$/gm,'<blockquote style="border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);margin:.6em 0">$1</blockquote>')
+    .replace(/^---+$/gm,'<hr style="border:none;border-top:1px solid var(--border);margin:.8em 0">')
+    .replace(/^\- (.+)$/gm,'<li style="margin:.2em 0 .2em 1.2em;list-style:disc">$1</li>')
+    .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" style="color:var(--accent2)">$1</a>')
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+  out.innerHTML = html;
+}
+
+// ── JSON Formatter ──
+function fmtJSON() {
+  const inp = document.getElementById('jf-in')?.value || '';
+  try {
+    const parsed = JSON.parse(inp);
+    setEl('jf-out', JSON.stringify(parsed, null, 2));
+    setElStyle('jf-status', '✅ Valid JSON', 'color:var(--green)');
+    toast('✅ JSON formatted!');
+  } catch(e) { setEl('jf-out', '❌ ' + e.message); setElStyle('jf-status', '❌ ' + e.message, 'color:var(--red)'); }
+}
+function minJSON() {
+  try { const p=JSON.parse(document.getElementById('jf-in')?.value||''); setEl('jf-out',JSON.stringify(p)); toast('Minified!'); }
+  catch(e){setEl('jf-out','❌ '+e.message);}
+}
+function sortJSON() {
+  try {
+    const sort=(o)=>typeof o==='object'&&o&&!Array.isArray(o)?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,sort(v)])):Array.isArray(o)?o.map(sort):o;
+    setEl('jf-out',JSON.stringify(sort(JSON.parse(document.getElementById('jf-in')?.value||'')),null,2));toast('Keys sorted!');
+  } catch(e){setEl('jf-out','❌ '+e.message);}
+}
+function valJSON() {
+  try { JSON.parse(document.getElementById('jf-in')?.value||''); toast('✅ Valid JSON!','ok'); }
+  catch(e) { toast('❌ '+e.message,'err'); }
+}
+
+// ── Base64 ──
+function setB64(mode) {
+  ['enc','dec','img'].forEach(m=>{
+    document.getElementById('b64-'+m+'-ui').style.display = mode===m?'block':'none';
+    document.getElementById('b64-'+m+'-tab').classList.toggle('active', mode===m);
+  });
+}
+function doBase64Encode() {
+  try { setEl('b64-out', btoa(unescape(encodeURIComponent(document.getElementById('b64-text')?.value||'')))); toast('Encoded!'); }
+  catch(e){setEl('b64-out','❌ '+e.message);}
+}
+function doBase64Decode() {
+  try { setEl('b64-dec-out', decodeURIComponent(escape(atob(document.getElementById('b64-b64text')?.value.trim()||'')))); toast('Decoded!'); }
+  catch(e){setEl('b64-dec-out','❌ Invalid Base64: '+e.message);}
+}
+function imageToBase64() {
+  const f=document.getElementById('b64-img-file')?.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{setEl('b64-img-out',e.target.result);toast('Image converted to Base64!');};
+  r.readAsDataURL(f);
+}
+
+// ── Regex Tester ──
+function runRegex() {
+  const pat = document.getElementById('re-pat')?.value || '';
+  const str = document.getElementById('re-str')?.value || '';
+  const g   = document.getElementById('re-g')?.checked;
+  const i   = document.getElementById('re-i')?.checked;
+  const m   = document.getElementById('re-m')?.checked;
+  const res = document.getElementById('re-result');
+  const hl  = document.getElementById('re-highlight');
+  if (!pat || !res) return;
+  try {
+    const flags = (g?'g':'')+(i?'i':'')+(m?'m':'');
+    const rx = new RegExp(pat, flags);
+    const matches = [...str.matchAll(new RegExp(pat, flags+'g'))];
+    res.innerHTML = `<div class="stats-row" style="margin-bottom:12px">
+      <div class="stat-card"><span>Matches</span><strong style="color:${matches.length?'var(--green)':'var(--muted)'}">${matches.length}</strong></div>
+      <div class="stat-card"><span>Pattern</span><strong style="font-family:monospace;font-size:14px">/${pat}/${flags}</strong></div>
+    </div>
+    ${matches.length?matches.slice(0,10).map((m,i)=>`<div style="background:var(--bg4);border-radius:var(--r2);padding:8px 12px;margin-bottom:6px;font-family:monospace;font-size:13px">Match ${i+1}: <strong style="color:var(--green)">"${m[0]}"</strong> at index ${m.index}</div>`).join(''):'<div style="color:var(--muted);font-size:13px;padding:8px 0">No matches found</div>'}`;
+    if (hl) hl.innerHTML = str.replace(new RegExp(pat, flags+'g'), s=>`<mark style="background:rgba(124,109,250,.35);color:var(--text);border-radius:2px;padding:1px 2px">${s}</mark>`);
+  } catch(e) {
+    res.innerHTML = `<div style="color:var(--red);font-size:13px">❌ Invalid regex: ${e.message}</div>`;
+    if(hl) hl.textContent = str;
+  }
+}
+
+// ── Color Picker ──
+function initColorPicker() { syncColor('picker'); }
+function hexToRgb(hex) {
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+function rgbToHsl(r,g,b) {
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);
+  let h,s,l=(max+min)/2;
+  if(max===min){h=s=0;}else{const d=max-min;s=l>.5?d/(2-max-min):d/(max+min);h=(max===r?(g-b)/d+(g<b?6:0):max===g?(b-r)/d+2:(r-g)/d+4)/6;}
+  return{h:Math.round(h*360),s:Math.round(s*100),l:Math.round(l*100)};
+}
+function syncColor(src) {
+  let hex = '#7c6dfa';
+  try {
+    if(src==='picker') hex = document.getElementById('cp-picker')?.value||'#7c6dfa';
+    else if(src==='hex') { const v=(document.getElementById('cp-hex')?.value||'').trim(); if(/^#[0-9a-f]{6}$/i.test(v)) hex=v; }
+    else if(src==='rgb') {
+      const m=(document.getElementById('cp-rgb')?.value||'').match(/(\d+),\s*(\d+),\s*(\d+)/);
+      if(m){ const r=parseInt(m[1]),g=parseInt(m[2]),b=parseInt(m[3]); hex='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+    }
+    const {r,g,b}=hexToRgb(hex);
+    const hsl=rgbToHsl(r,g,b);
+    const picker=document.getElementById('cp-picker');if(picker)picker.value=hex;
+    const sw=document.getElementById('cp-swatch');if(sw)sw.style.background=hex;
+    setElVal('cp-hex',hex);
+    setElVal('cp-rgb',`rgb(${r}, ${g}, ${b})`);
+    setElVal('cp-hsl',`hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`);
+    setElVal('cp-css',`--color: ${hex};`);
+    // Shades
+    const shEl=document.getElementById('cp-shades');
+    if(shEl) {
+      const shadesArr=[];
+      for(let p=20;p<=200;p+=20) {
+        const lr=Math.min(255,Math.round(r+(255-r)*((p-100)/200)));
+        const lg=Math.min(255,Math.round(g+(255-g)*((p-100)/200)));
+        const lb=Math.min(255,Math.round(b+(255-b)*((p-100)/200)));
+        const sh='#'+[lr,lg,lb].map(x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,'0')).join('');
+        shadesArr.push(`<div class="swatch" style="background:${sh}" title="${sh}" onclick="copyText('${sh}')"></div>`);
+      }
+      shEl.innerHTML=shadesArr.join('');
+    }
+  } catch(e){}
+}
+
+// ── Code Minifier ──
+let cmLang = 'html';
+function setCMTab(l) {
+  cmLang=l;
+  ['html','css','js'].forEach(t=>{const el=document.getElementById('cm-'+t+'-tab');if(el)el.classList.toggle('active',t===l);});
+}
+function minifyCode() {
+  const inp = document.getElementById('cm-in')?.value||'';
+  if(!inp.trim()){toast('Paste code first','err');return;}
+  let out = inp;
+  if(cmLang==='html') out=inp.replace(/<!--[\s\S]*?-->/g,'').replace(/\s+/g,' ').replace(/>\s+</g,'><').trim();
+  else if(cmLang==='css') out=inp.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{};:,])\s*/g,'$1').trim();
+  else out=inp.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'').replace(/\s+/g,' ').replace(/\s*([{};:,(=+\-*|&?!<>])\s*/g,'$1').trim();
+  setEl('cm-out', out);
+  const saving=Math.round((1-out.length/inp.length)*100);
+  const el=document.getElementById('cm-savings');
+  if(el)el.textContent=saving>0?`— saved ${saving}% (${inp.length-out.length} chars)`:'';
+  toast(`✅ Minified! Saved ${saving}%`);
+}
+
+// ── HTML Previewer ──
+function previewHTML() {
+  const code = document.getElementById('hp-in')?.value||'';
+  const frame = document.getElementById('hp-frame');
+  if(frame) frame.srcdoc='<!DOCTYPE html><html><head><style>body{font-family:sans-serif;padding:12px;margin:0}</style></head><body>'+code+'</body></html>';
+}
+
+// ── UUID Generator ──
+function genUUID() {
+  const uuid=[...crypto.getRandomValues(new Uint8Array(16))];
+  uuid[6]=(uuid[6]&0x0f)|0x40; uuid[8]=(uuid[8]&0x3f)|0x80;
+  const hex=uuid.map(b=>b.toString(16).padStart(2,'0'));
+  const u=`${hex.slice(0,4).join('')}-${hex.slice(4,6).join('')}-${hex.slice(6,8).join('')}-${hex.slice(8,10).join('')}-${hex.slice(10).join('')}`;
+  setEl('uuid-out',u);
+}
+function genBulkUUID() {
+  const cnt=parseInt(document.getElementById('uuid-cnt')?.value||5);
+  const uuids=[];
+  for(let i=0;i<cnt;i++){const u=[...crypto.getRandomValues(new Uint8Array(16))];u[6]=(u[6]&0x0f)|0x40;u[8]=(u[8]&0x3f)|0x80;const h=u.map(b=>b.toString(16).padStart(2,'0'));uuids.push(`${h.slice(0,4).join('')}-${h.slice(4,6).join('')}-${h.slice(6,8).join('')}-${h.slice(8,10).join('')}-${h.slice(10).join('')}`);}
+  const el=document.getElementById('uuid-bulk-out');
+  if(el){el.style.display='block';el.textContent=uuids.join('\n');}
+  toast(`Generated ${cnt} UUIDs!`);
+}
+
+// ── Age Calculator ──
+function calcAge() {
+  const dob=new Date(document.getElementById('ac-dob')?.value);
+  const to=new Date(document.getElementById('ac-to')?.value);
+  if(isNaN(dob)||isNaN(to)){toast('Enter valid dates','err');return;}
+  if(dob>to){toast('Birth date must be before target date','err');return;}
+  let y=to.getFullYear()-dob.getFullYear(),mo=to.getMonth()-dob.getMonth(),d=to.getDate()-dob.getDate();
+  if(d<0){mo--;d+=new Date(to.getFullYear(),to.getMonth(),0).getDate();}
+  if(mo<0){y--;mo+=12;}
+  const totalDays=Math.floor((to-dob)/(86400000));
+  const totalWeeks=Math.floor(totalDays/7);
+  const nextBday=new Date(to.getFullYear(),dob.getMonth(),dob.getDate());
+  if(nextBday<=to) nextBday.setFullYear(to.getFullYear()+1);
+  const daysToNext=Math.ceil((nextBday-to)/86400000);
+  document.getElementById('ac-result').innerHTML=`
+  <div class="stats-row">
+    <div class="stat-card"><span>Years</span><strong style="color:var(--accent2);font-size:28px">${y}</strong></div>
+    <div class="stat-card"><span>Months</span><strong>${mo}</strong></div>
+    <div class="stat-card"><span>Days</span><strong>${d}</strong></div>
+    <div class="stat-card"><span>Total Days</span><strong>${totalDays.toLocaleString()}</strong></div>
+    <div class="stat-card"><span>Total Weeks</span><strong>${totalWeeks.toLocaleString()}</strong></div>
+    <div class="stat-card"><span>Next Birthday</span><strong>${daysToNext} days</strong></div>
+  </div>`;
+}
+
+// ── BMI Calculator ──
+let bmiUnit='metric';
+function setBMIUnit(u) {
+  bmiUnit=u;
+  document.getElementById('bmi-metric-ui').style.display=u==='metric'?'block':'none';
+  document.getElementById('bmi-imperial-ui').style.display=u==='imperial'?'block':'none';
+  const mt=document.getElementById('bmi-m-tab'),it=document.getElementById('bmi-i-tab');
+  if(mt)mt.classList.toggle('active',u==='metric');
+  if(it)it.classList.toggle('active',u==='imperial');
+}
+function calcBMI() {
+  let w,h;
+  if(bmiUnit==='metric'){w=parseFloat(document.getElementById('bmi-kg')?.value);h=parseFloat(document.getElementById('bmi-cm')?.value)/100;}
+  else{w=parseFloat(document.getElementById('bmi-lbs')?.value)*0.453592;const ft=parseFloat(document.getElementById('bmi-ft')?.value||0),inches=parseFloat(document.getElementById('bmi-in')?.value||0);h=(ft*12+inches)*0.0254;}
+  if(!w||!h||h<=0){toast('Enter valid values','err');return;}
+  const bmi=w/(h*h);
+  const cat=bmi<16?'Severely Underweight':bmi<18.5?'Underweight':bmi<25?'Normal Weight':bmi<30?'Overweight':bmi<35?'Obese (Class I)':'Obese (Class II+)';
+  const col=bmi<18.5?'var(--blue)':bmi<25?'var(--green)':bmi<30?'var(--amber)':'var(--red)';
+  const pct=Math.min(100,(bmi/40)*100);
+  document.getElementById('bmi-result').innerHTML=`
+  <div style="background:var(--bg4);border-radius:var(--r3);padding:24px;text-align:center">
+    <div style="font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:${col}">${bmi.toFixed(1)}</div>
+    <div style="font-size:20px;font-weight:700;color:${col};margin:4px 0">${cat}</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Normal range: 18.5 – 24.9</div>
+    <div style="max-width:360px;margin:0 auto">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px">
+        <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40+</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>
+  </div>`;
+}
+
+// ── Percentage Calculator ──
+let pctMode='basic';
+function setPctMode(m, el) {
+  pctMode=m;
+  document.querySelectorAll('.tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const ui=document.getElementById('pct-ui');
+  if(!ui)return;
+  const inputs={
+    basic:`<div class="row mb16"><div class="col field-group"><label class="field-label">Percentage (%)</label><input type="number" id="p1" value="15" step="any"></div><div class="col field-group"><label class="field-label">Of Number</label><input type="number" id="p2" value="200" step="any"></div></div><button class="btn btn-primary mb16" onclick="doPercent('basic')">Calculate</button>`,
+    change:`<div class="row mb16"><div class="col field-group"><label class="field-label">Original Value</label><input type="number" id="p1" value="100" step="any"></div><div class="col field-group"><label class="field-label">New Value</label><input type="number" id="p2" value="125" step="any"></div></div><button class="btn btn-primary mb16" onclick="doPercent('change')">Calculate % Change</button>`,
+    what:`<div class="row mb16"><div class="col field-group"><label class="field-label">X (is)</label><input type="number" id="p1" value="30" step="any"></div><div class="col field-group"><label class="field-label">Y (of)</label><input type="number" id="p2" value="150" step="any"></div></div><button class="btn btn-primary mb16" onclick="doPercent('what')">Calculate</button>`,
+    discount:`<div class="row mb16"><div class="col field-group"><label class="field-label">Original Price</label><input type="number" id="p1" value="500" step="any"></div><div class="col field-group"><label class="field-label">Discount (%)</label><input type="number" id="p2" value="20" step="any"></div></div><button class="btn btn-primary mb16" onclick="doPercent('discount')">Calculate Discount</button>`,
+  };
+  ui.innerHTML=(inputs[m]||'')+`<div id="pct-result"></div>`;
+}
+function doPercent(m) {
+  const a=parseFloat(document.getElementById('p1')?.value)||0;
+  const b=parseFloat(document.getElementById('p2')?.value)||0;
+  let html='';
+  if(m==='basic') html=`<div class="stat-card" style="font-size:24px">${a}% of ${b} = <strong style="color:var(--accent2)">${(a/100*b).toFixed(4).replace(/\.?0+$/,'')}</strong></div>`;
+  else if(m==='change'){const ch=((b-a)/a*100);html=`<div class="stat-card"><span>Percentage ${ch>=0?'Increase':'Decrease'}</span><strong style="color:${ch>=0?'var(--green)':'var(--red)';};font-size:28px">${ch>=0?'+':''}${ch.toFixed(2)}%</strong></div>`;}
+  else if(m==='what') html=`<div class="stat-card" style="font-size:22px">${a} is <strong style="color:var(--accent2)">${(a/b*100).toFixed(2)}%</strong> of ${b}</div>`;
+  else if(m==='discount'){const disc=a*(b/100);const final=a-disc;html=`<div class="stats-row"><div class="stat-card"><span>You Save</span><strong style="color:var(--green)">${disc.toFixed(2)}</strong></div><div class="stat-card"><span>Final Price</span><strong style="color:var(--accent2);font-size:24px">${final.toFixed(2)}</strong></div></div>`;}
+  const el=document.getElementById('pct-result');if(el)el.innerHTML=html;
+}
+// init pct
+setTimeout(()=>{if(activeToolId==='pct-calc'){setPctMode('basic',document.querySelector('.tabs .tab-btn'));}},100);
+
+// ── GPA Calculator ──
+let gpaCourses=[{name:'Mathematics',credits:3,grade:'A'},{name:'Physics',credits:4,grade:'B+'},{name:'English',credits:2,grade:'A-'}];
+const GPA_MAP={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
+function renderGPACourses(){
+  const el=document.getElementById('gpa-courses');if(!el)return;
+  el.innerHTML=gpaCourses.map((c,i)=>`
+    <div style="display:flex;gap:10px;margin-bottom:10px;align-items:center;flex-wrap:wrap">
+      <input type="text" value="${c.name}" style="flex:2;min-width:120px" onchange="gpaCourses[${i}].name=this.value">
+      <input type="number" value="${c.credits}" min="1" max="6" style="flex:0 0 70px" onchange="gpaCourses[${i}].credits=parseFloat(this.value)||0">
+      <select style="flex:1;min-width:80px" onchange="gpaCourses[${i}].grade=this.value">
+        ${Object.keys(GPA_MAP).map(g=>`<option${g===c.grade?' selected':''}>${g}</option>`).join('')}
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="gpaCourses.splice(${i},1);renderGPACourses()" style="flex:0 0 auto">✕</button>
+    </div>`).join('');
+}
+function addGPACourse(){gpaCourses.push({name:'Course',credits:3,grade:'B'});renderGPACourses();}
+function calcGPA(){
+  let pts=0,creds=0;
+  gpaCourses.forEach(c=>{pts+=GPA_MAP[c.grade]*c.credits;creds+=c.credits;});
+  const gpa=creds?pts/creds:0;
+  const el=document.getElementById('gpa-result');
+  if(el)el.innerHTML=`<div style="text-align:center;background:var(--bg4);border-radius:var(--r3);padding:24px">
+    <div style="font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:var(--accent2)">${gpa.toFixed(2)}</div>
+    <div style="font-size:16px;font-weight:600">GPA / 4.0</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">${creds} total credit hours · ${gpaCourses.length} courses</div>
+  </div>`;
+}
+
+// ── EMI Calculator ──
+function calcEMI(){
+  const p=parseFloat(document.getElementById('emi-p')?.value)||0;
+  const r=parseFloat(document.getElementById('emi-r')?.value)/12/100;
+  const n=parseInt(document.getElementById('emi-n')?.value)||1;
+  if(!p||!r){toast('Enter valid values','err');return;}
+  const emi=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n;
+  const interest=total-p;
+  const el=document.getElementById('emi-result');
+  if(el)el.innerHTML=`
+  <div class="stats-row">
+    <div class="stat-card"><span>Monthly EMI</span><strong style="color:var(--accent2);font-size:24px">₹${Math.round(emi).toLocaleString()}</strong></div>
+    <div class="stat-card"><span>Total Payment</span><strong>₹${Math.round(total).toLocaleString()}</strong></div>
+    <div class="stat-card"><span>Total Interest</span><strong style="color:var(--red)">₹${Math.round(interest).toLocaleString()}</strong></div>
+    <div class="stat-card"><span>Principal</span><strong style="color:var(--green)">₹${p.toLocaleString()}</strong></div>
+  </div>
+  <div style="margin-top:16px;background:var(--bg4);border-radius:var(--r2);padding:14px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Principal vs Interest</div>
+    <div class="progress-track" style="height:12px">
+      <div style="height:100%;background:var(--green);width:${(p/total*100).toFixed(1)}%;border-radius:4px 0 0 4px;display:inline-block"></div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:8px;font-size:12px">
+      <span style="color:var(--green)">● Principal ${(p/total*100).toFixed(1)}%</span>
+      <span style="color:var(--red)">● Interest ${(interest/total*100).toFixed(1)}%</span>
+    </div>
+  </div>`;
+}
+
+// ── Tip Calculator ──
+function calcTip() {
+  const bill=parseFloat(document.getElementById('tip-bill')?.value)||0;
+  const pct=parseFloat(document.getElementById('tip-pct')?.value)||0;
+  const split=parseInt(document.getElementById('tip-split')?.value)||1;
+  const tip=bill*(pct/100),total=bill+tip,perPerson=total/split;
+  const el=document.getElementById('tip-result');
+  if(el)el.innerHTML=`<div class="stats-row">
+    <div class="stat-card"><span>Tip Amount</span><strong style="color:var(--amber)">$${tip.toFixed(2)}</strong></div>
+    <div class="stat-card"><span>Total Bill</span><strong>$${total.toFixed(2)}</strong></div>
+    <div class="stat-card"><span>Per Person</span><strong style="color:var(--accent2);font-size:24px">$${perPerson.toFixed(2)}</strong></div>
+  </div>`;
+}
+
+// ── Scientific Calculator ──
+function renderCalc() {
+  const btns=[
+    ['C','clr'],['(',null],[')',null],['%','op'],['÷','op'],
+    ['7',null],['8',null],['9',null],['×','op'],['⌫','fn'],
+    ['4',null],['5',null],['6',null],['-','op'],['x²','fn'],
+    ['1',null],['2',null],['3',null],['+','op'],['√','fn'],
+    ['±','fn'],['0',null],['.',null],['=','eq'],['π','fn'],
+  ];
+  const grid=document.getElementById('calc-grid');
+  if(grid) grid.innerHTML=btns.map(([l,c])=>`<button class="calc-btn${c?' '+c:''}" onclick="cBtn('${l.replace(/'/g,"\\'")}')"> ${l} </button>`).join('');
+}
+function cBtn(b) {
+  const vEl=document.getElementById('calc-val');
+  const eEl=document.getElementById('calc-expr');
+  if(b==='C'){calcExpr='';calcVal='0';}
+  else if(b==='='){
+    try{
+      eEl.textContent=calcExpr;
+      const e=calcExpr.replace(/×/g,'*').replace(/÷/g,'/').replace(/x²/g,'**2').replace(/√\(/g,'Math.sqrt(').replace(/√/g,'Math.sqrt(').replace(/π/g,'Math.PI');
+      let r=eval(e);
+      calcVal=parseFloat(r.toFixed(10)).toString();
+      calcExpr='';
+    }catch{calcVal='Error';calcExpr='';}
+  }
+  else if(b==='⌫'){calcExpr=calcExpr.slice(0,-1)||'';calcVal=calcExpr||'0';}
+  else if(b==='±'){calcExpr=(parseFloat(calcExpr||calcVal)*-1).toString();calcVal=calcExpr;}
+  else if(b==='x²'){calcExpr+='x²';calcVal=calcExpr;}
+  else if(b==='√'){calcExpr+='√(';calcVal=calcExpr;}
+  else if(b==='π'){calcExpr+=Math.PI;calcVal=calcExpr;}
+  else{calcExpr+=b;calcVal=calcExpr;}
+  if(vEl) vEl.textContent=calcVal;
+  if(eEl&&b!=='=') eEl.textContent='';
+}
+
+// ── Typing Test ──
+function initTyping() {
+  typPos=0;typCorrect=0;typTotal=0;typStarted=false;
+  clearInterval(typInterval);
+  typTimeLeft=parseInt(document.getElementById('tt-dur')?.value||60);
+  const el=document.getElementById('tt-text');
+  if(!el)return;
+  el.innerHTML=TYP_TEXT.split('').map((c,i)=>`<span class="t-char" id="tc${i}">${c==' '?'&nbsp;':c}</span>`).join('');
+  document.getElementById('tc0')?.classList.add('t-current');
+  setEl('tt-wpm','0');setEl('tt-acc','—');setEl('tt-err','0');
+  const pr=document.getElementById('tt-prog');if(pr)pr.style.width='100%';
+  const d=document.getElementById('tt-done');if(d)d.style.display='none';
+  setEl('tt-time',typTimeLeft+'s');
+}
+function handleTyping(e) {
+  if(!typStarted){typStarted=true;startTypTimer();}
+  const typed=e.data;if(!typed)return;
+  e.target.value='';
+  const expected=TYP_TEXT[typPos];
+  const span=document.getElementById('tc'+typPos);
+  if(span){span.classList.remove('t-current');if(typed===expected){span.classList.add('t-correct');typCorrect++;}else{span.classList.add('t-wrong');}}
+  typPos++;typTotal++;
+  document.getElementById('tc'+typPos)?.classList.add('t-current');
+  setEl('tt-err',typTotal-typCorrect);
+  if(typPos>=TYP_TEXT.length){endTyping();}
+}
+function startTypTimer(){
+  typInterval=setInterval(()=>{
+    typTimeLeft--;
+    const pr=document.getElementById('tt-prog');
+    const dur=parseInt(document.getElementById('tt-dur')?.value||60);
+    if(pr)pr.style.width=(typTimeLeft/dur*100)+'%';
+    setEl('tt-time',typTimeLeft+'s');
+    const elapsed=dur-typTimeLeft;
+    if(elapsed>0){const wpm=Math.round((typCorrect/5)/(elapsed/60));setEl('tt-wpm',wpm);}
+    if(typTimeLeft<=0)endTyping();
+  },1000);
+}
+function endTyping(){
+  clearInterval(typInterval);
+  const dur=parseInt(document.getElementById('tt-dur')?.value||60);
+  const wpm=Math.round((typCorrect/5)/(dur/60));
+  const acc=typTotal>0?Math.round(typCorrect/typTotal*100):100;
+  setEl('tt-acc',acc+'%');setEl('tt-wpm',wpm);
+  const d=document.getElementById('tt-done');
+  if(d){d.style.display='block';d.innerHTML=`<div style="padding:20px;background:var(--bg4);border-radius:var(--r3);display:inline-block"><div style="font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--accent2)">${wpm} WPM</div><div style="color:var(--muted);font-size:14px;margin-top:4px">Accuracy: ${acc}% · Errors: ${typTotal-typCorrect}</div><button class="btn btn-primary" style="margin-top:16px" onclick="resetTyping()">Try Again</button></div>`;}
+}
+function resetTyping(){clearInterval(typInterval);initTyping();}
+
+// ── Pomodoro ──
+const POM_MODES={work:{min:25,lbl:'Focus Session — Stay focused!'},short:{min:5,lbl:'Short Break — Relax your mind'},long:{min:15,lbl:'Long Break — You deserve it!'}};
+let pomCount=0;
+function initPomodoro(){pomLeft=POM_MODES.work.min*60;updatePomDisp();}
+function setPom(m,el){
+  pomMode=m;clearInterval(pomInterval);pomRunning=false;
+  pomLeft=POM_MODES[m].min*60;
+  document.querySelectorAll('.tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const btn=document.getElementById('pom-btn');if(btn)btn.textContent='▶ Start';
+  const lbl=document.getElementById('pom-lbl');if(lbl)lbl.textContent=POM_MODES[m].lbl;
+  updatePomDisp();
+}
+function updatePomDisp(){const m=Math.floor(pomLeft/60),s=pomLeft%60,el=document.getElementById('pom-display');if(el)el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function togglePom(){
+  const btn=document.getElementById('pom-btn');
+  if(pomRunning){clearInterval(pomInterval);pomRunning=false;if(btn)btn.textContent='▶ Resume';}
+  else{pomRunning=true;if(btn)btn.textContent='⏸ Pause';pomInterval=setInterval(()=>{pomLeft--;updatePomDisp();if(pomLeft<=0){clearInterval(pomInterval);pomRunning=false;if(btn)btn.textContent='▶ Start';if(pomMode==='work'){pomCount++;const c=document.getElementById('pom-count');if(c)c.textContent=pomCount;}toast('🍅 '+(pomMode==='work'?'Session complete! Take a break':'Break over — back to work!'));}},1000);}
+}
+function resetPom(){clearInterval(pomInterval);pomRunning=false;pomLeft=POM_MODES[pomMode].min*60;updatePomDisp();const btn=document.getElementById('pom-btn');if(btn)btn.textContent='▶ Start';}
+
+// ── Notes ──
+function saveNote(){
+  const t=document.getElementById('note-title')?.value.trim()||'Untitled';
+  const b=document.getElementById('note-body')?.value.trim()||'';
+  const c=document.getElementById('note-color')?.value||'';
+  if(!b){toast('Write something first','err');return;}
+  notesData.unshift({id:Date.now(),title:t,body:b,color:c,date:new Date().toLocaleDateString()});
+  localStorage.setItem('sah_notes',JSON.stringify(notesData));
+  clearEl('note-title');clearEl('note-body');
+  renderNotes();toast('✅ Note saved!');
+}
+function deleteNote(id){notesData=notesData.filter(n=>n.id!==id);localStorage.setItem('sah_notes',JSON.stringify(notesData));renderNotes();}
+function renderNotes(){
+  const el=document.getElementById('notes-list');if(!el)return;
+  el.innerHTML=notesData.length?`<div style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600">Saved Notes (${notesData.length})</div>`+
+  notesData.map(n=>`<div style="background:${n.color||'var(--bg4)'};border-radius:var(--r2);padding:14px;margin-bottom:10px;border:1px solid var(--border)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+      <strong style="font-size:14px">${n.title}</strong>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="font-size:11px;color:var(--muted)">${n.date}</span>
+        <button class="btn btn-ghost btn-xs" onclick="deleteNote(${n.id})">✕</button>
+      </div>
+    </div>
+    <div style="font-size:13.5px;color:var(--muted);line-height:1.6;white-space:pre-wrap">${n.body.slice(0,200)}${n.body.length>200?'…':''}</div>
+  </div>`).join(''):'<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px">No saved notes yet</div>';
+}
+
+// ── Habit Tracker ──
+function addHabit(){
+  const name=document.getElementById('habit-name')?.value.trim();
+  if(!name){toast('Enter habit name','err');return;}
+  habitsData.push({id:Date.now(),name,streak:0,done:[],createdAt:new Date().toDateString()});
+  localStorage.setItem('sah_habits',JSON.stringify(habitsData));
+  clearEl('habit-name');renderHabits();toast('✅ Habit added!');
+}
+function toggleHabit(id){
+  const today=new Date().toDateString();
+  const h=habitsData.find(h=>h.id===id);if(!h)return;
+  const idx=h.done.indexOf(today);
+  if(idx>=0){h.done.splice(idx,1);h.streak=Math.max(0,h.streak-1);}
+  else{h.done.push(today);h.streak++;}
+  localStorage.setItem('sah_habits',JSON.stringify(habitsData));renderHabits();
+}
+function deleteHabit(id){habitsData=habitsData.filter(h=>h.id!==id);localStorage.setItem('sah_habits',JSON.stringify(habitsData));renderHabits();}
+function renderHabits(){
+  const el=document.getElementById('habits-list');if(!el)return;
+  const today=new Date().toDateString();
+  el.innerHTML=habitsData.length?habitsData.map(h=>{
+    const done=h.done.includes(today);
+    return `<div style="background:var(--bg4);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;border:1px solid ${done?'rgba(52,211,153,.3)':'var(--border)'}">
+      <button onclick="toggleHabit(${h.id})" style="width:26px;height:26px;border-radius:50%;border:2px solid ${done?'var(--green)':'var(--border2)'};background:${done?'var(--green)':'transparent'};cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:13px">${done?'✓':''}</button>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:14px;${done?'text-decoration:line-through;color:var(--muted)':''}">${h.name}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">🔥 ${h.streak} day streak</div>
+      </div>
+      <button class="btn btn-ghost btn-xs" onclick="deleteHabit(${h.id})">✕</button>
+    </div>`;
+  }).join(''):'<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px">Add your first habit above!</div>';
+}
+
+// ── Daily Planner ──
+function renderPlanner(){
+  const el=document.getElementById('planner-list');
+  const dl=document.getElementById('plan-date-lbl');
+  if(!el)return;
+  const today=new Date();
+  if(dl)dl.textContent=today.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  el.innerHTML=plannerData.length?plannerData.map((t,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg4);border-radius:var(--r2);margin-bottom:8px;border:1px solid ${t.done?'rgba(52,211,153,.2)':'var(--border)'}">
+      <input type="checkbox" ${t.done?'checked':''} onchange="plannerData[${i}].done=this.checked;localStorage.setItem('sah_planner',JSON.stringify(plannerData));renderPlanner()" style="flex-shrink:0">
+      <input type="text" value="${t.task}" onchange="plannerData[${i}].task=this.value;localStorage.setItem('sah_planner',JSON.stringify(plannerData))" style="flex:1;background:transparent;border:none;outline:none;color:${t.done?'var(--muted)':'var(--text)'};${t.done?'text-decoration:line-through':''}">
+      <select onchange="plannerData[${i}].priority=this.value;localStorage.setItem('sah_planner',JSON.stringify(plannerData));renderPlanner()" style="width:auto;padding:4px 8px;font-size:12px">
+        ${['🔴 High','🟡 Medium','🟢 Low'].map(p=>`<option${p===t.priority?' selected':''}>${p}</option>`).join('')}
+      </select>
+      <button class="btn btn-ghost btn-xs" onclick="plannerData.splice(${i},1);localStorage.setItem('sah_planner',JSON.stringify(plannerData));renderPlanner()">✕</button>
+    </div>`).join(''):'<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px">No tasks yet — add one!</div>';
+}
+function addPlanItem(){plannerData.push({task:'New task',done:false,priority:'🟡 Medium'});localStorage.setItem('sah_planner',JSON.stringify(plannerData));renderPlanner();}
+function clearDone(){plannerData=plannerData.filter(t=>!t.done);localStorage.setItem('sah_planner',JSON.stringify(plannerData));renderPlanner();}
+
+// ── Focus Timer ──
+function toggleFocus(){
+  const btn=document.getElementById('ft-btn');
+  if(focusRunning){clearInterval(focusInterval);focusRunning=false;if(btn)btn.textContent='▶ Resume';}
+  else{
+    if(!focusLeft){const min=parseInt(document.getElementById('ft-min')?.value||25);focusLeft=min*60;}
+    const total=parseInt(document.getElementById('ft-min')?.value||25)*60;
+    focusRunning=true;if(btn)btn.textContent='⏸ Pause';
+    const lbl=document.getElementById('ft-lbl');if(lbl)lbl.textContent='Focus! 🎯';
+    focusInterval=setInterval(()=>{
+      focusLeft--;
+      const m=Math.floor(focusLeft/60),s=focusLeft%60;
+      const el=document.getElementById('ft-display');if(el)el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const pr=document.getElementById('ft-prog');if(pr)pr.style.width=(focusLeft/total*100)+'%';
+      if(focusLeft<=0){clearInterval(focusInterval);focusRunning=false;focusLeft=0;if(btn)btn.textContent='▶ Start';toast('🎯 Focus session complete!');const lbl=document.getElementById('ft-lbl');if(lbl)lbl.textContent='Session complete!';}
+    },1000);
+  }
+}
+function resetFocus(){clearInterval(focusInterval);focusRunning=false;const min=parseInt(document.getElementById('ft-min')?.value||25);focusLeft=min*60;const m=Math.floor(focusLeft/60);const el=document.getElementById('ft-display');if(el)el.textContent=`${String(m).padStart(2,'0')}:00`;const pr=document.getElementById('ft-prog');if(pr)pr.style.width='100%';const btn=document.getElementById('ft-btn');if(btn)btn.textContent='▶ Start';}
+
+// ── Voice Recorder ──
+let mediaRec=null,recChunks=[],recInterval=null,recSecs=0;
+function toggleRecording(){
+  const btn=document.getElementById('vr-btn');
+  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    mediaRec=new MediaRecorder(stream);recChunks=[];recSecs=0;
+    mediaRec.ondataavailable=e=>recChunks.push(e.data);
+    mediaRec.onstop=()=>{
+      clearInterval(recInterval);
+      const blob=new Blob(recChunks,{type:'audio/webm'});
+      const url=URL.createObjectURL(blob);
+      const el=document.getElementById('vr-result');
+      if(el)el.innerHTML=`<div style="margin-top:16px"><audio controls src="${url}" style="width:100%;border-radius:8px"></audio><div class="action-row mt12"><a href="${url}" download="recording.webm" class="btn btn-primary btn-sm">⬇ Download</a></div></div>`;
+      setEl('vr-lbl','Recording saved!');setEl('vr-status','✅');
+      if(btn)btn.textContent='🔴 Record Again';
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    mediaRec.start();
+    setEl('vr-status','🔴');setEl('vr-lbl','Recording…');
+    if(btn){btn.textContent='⏹ Stop Recording';}
+    document.getElementById('vr-stop').style.display='inline-flex';
+    recInterval=setInterval(()=>{recSecs++;const m=Math.floor(recSecs/60),s=recSecs%60;setEl('vr-time',`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`);},1000);
+  }).catch(()=>toast('Microphone access denied','err'));
+}
+function stopRecording(){if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();}
+
+// ── Image Compressor ──
+function compressImage(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const q=parseInt(document.getElementById('ic-quality')?.value||80)/100;
+      const canvas=document.createElement('canvas');
+      canvas.width=img.width;canvas.height=img.height;
+      canvas.getContext('2d').drawImage(img,0,0);
+      const data=canvas.toDataURL('image/jpeg',q);
+      const size=Math.round((data.length*3/4)/1024);
+      const origSize=Math.round(file.size/1024);
+      const el=document.getElementById('ic-result');
+      if(el)el.innerHTML=`
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div><div style="font-size:12px;color:var(--muted);margin-bottom:6px">Original (${origSize}KB)</div><img src="${e.target.result}" style="width:100%;border-radius:var(--r2);border:1px solid var(--border)"></div>
+          <div><div style="font-size:12px;color:var(--green);margin-bottom:6px">Compressed (~${size}KB · saved ${Math.max(0,Math.round((1-size/origSize)*100))}%)</div><img src="${data}" style="width:100%;border-radius:var(--r2);border:1px solid var(--border)"></div>
+        </div>
+        <div class="action-row mt12"><a href="${data}" download="compressed.jpg" class="btn btn-primary btn-sm">⬇ Download</a></div>`;
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── QR Code Generator ──
+function generateQR(){
+  const text=document.getElementById('qr-in')?.value||'';
+  if(!text){toast('Enter text or URL','err');return;}
+  const size=document.getElementById('qr-size')?.value||200;
+  const color=(document.getElementById('qr-color')?.value||'#000000').replace('#','');
+  const bg=(document.getElementById('qr-bg')?.value||'#ffffff').replace('#','');
+  const url=`https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}&color=${color}&bgcolor=${bg}`;
+  const el=document.getElementById('qr-result');
+  if(el)el.innerHTML=`<img src="${url}" style="border-radius:var(--r2);padding:8px;background:white;border:1px solid var(--border2)" alt="QR Code"><div style="margin-top:12px;font-size:13px;color:var(--muted)">${text.length>50?text.slice(0,50)+'…':text}</div><div class="action-row" style="justify-content:center;margin-top:12px"><a href="${url}" download="qrcode.png" class="btn btn-primary btn-sm">⬇ Download QR</a></div>`;
+}
+
+// ── Load image preview ──
+function loadImagePreview(fileId, previewId) {
+  const f=document.getElementById(fileId)?.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const el=document.getElementById(previewId);
+    if(el)el.innerHTML=`<img src="${e.target.result}" style="max-height:200px;border-radius:var(--r2);border:1px solid var(--border);margin-bottom:12px">`;
+  };
+  r.readAsDataURL(f);
+}
+
+// ── Resize Image ──
+function resizeImage(){
+  const f=document.getElementById('ri-file')?.files[0];if(!f){toast('Upload an image first','err');return;}
+  const tw=parseInt(document.getElementById('ri-w')?.value)||800;
+  const th=parseInt(document.getElementById('ri-h')?.value)||600;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      let w=tw,h=th;
+      if(document.getElementById('ri-aspect')?.checked){const ar=img.width/img.height;if(tw/th>ar)w=Math.round(th*ar);else h=Math.round(tw/ar);}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      const data=c.toDataURL();
+      const el=document.getElementById('ri-result');
+      if(el)el.innerHTML=`<img src="${data}" style="max-width:100%;border-radius:var(--r2);border:1px solid var(--border)"><div style="font-size:13px;color:var(--muted);margin-top:8px">${w}×${h}px</div><div class="action-row mt8"><a href="${data}" download="resized.png" class="btn btn-primary btn-sm">⬇ Download</a></div>`;
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+// ── Blur Image ──
+let blurOrigSrc='';
+function loadBlurImage(){
+  const f=document.getElementById('bl-file')?.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{blurOrigSrc=e.target.result;applyBlur();};
+  r.readAsDataURL(f);
+}
+function applyBlur(){
+  if(!blurOrigSrc)return;
+  const val=document.getElementById('bl-val')?.value||5;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+    const ctx=c.getContext('2d');ctx.filter=`blur(${val}px)`;ctx.drawImage(img,0,0);
+    const data=c.toDataURL();
+    const el=document.getElementById('bl-result');
+    if(el)el.innerHTML=`<img src="${data}" style="max-width:100%;border-radius:var(--r2);border:1px solid var(--border);margin-top:12px"><div class="action-row mt8"><a href="${data}" download="blurred.png" class="btn btn-primary btn-sm">⬇ Download</a></div>`;
+  };
+  img.src=blurOrigSrc;
+}
+
+// ── Image Format Convert ──
+function showConvertPreview(id, to) {
+  const f=document.getElementById(id+'-file')?.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+      c.getContext('2d').drawImage(img,0,0);
+      const mime=to==='PNG'?'image/png':'image/jpeg';
+      const ext=to.toLowerCase();
+      const data=c.toDataURL(mime,0.92);
+      const el=document.getElementById(id+'-result');
+      if(el)el.innerHTML=`<img src="${data}" style="max-height:200px;border-radius:var(--r2);border:1px solid var(--border);margin-bottom:12px"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Converted to ${to}</div><div class="action-row"><a href="${data}" download="converted.${ext}" class="btn btn-primary btn-sm">⬇ Download ${to}</a></div>`;
+      toast(`✅ Converted to ${to}!`);
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+// ── Generic file loaded ──
+function showFileLoaded(id, btnText){
+  const f=document.getElementById(id)?.files[0];if(!f)return;
+  const el=document.getElementById(id+'-result');
+  if(el)el.innerHTML=`<div style="background:var(--bg4);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px">
+    <div style="font-size:32px">📁</div>
+    <div><div style="font-weight:600">${f.name}</div><div style="font-size:13px;color:var(--muted)">${(f.size/1024).toFixed(1)} KB · ${f.type||'Unknown type'}</div></div>
+  </div>
+  <button class="btn btn-primary" onclick="toast('✅ Processing feature requires server-side support. This is a frontend demo.')">⚡ ${btnText}</button>
+  <div style="margin-top:12px;font-size:13px;color:var(--muted)">ℹ️ This tool requires server processing. Connect your backend API to enable this feature.</div>`;
+}
+function listPDFs(id,listId){
+  const files=[...document.getElementById(id)?.files||[]];
+  const el=document.getElementById(listId);
+  if(!el)return;
+  if(!files.length)return;
+  el.innerHTML=files.map((f,i)=>`<div style="display:flex;align-items:center;gap:10px;background:var(--bg4);border-radius:var(--r2);padding:10px 14px;margin-bottom:8px"><span>📄</span><span style="flex:1;font-size:13px">${f.name}</span><span style="font-size:12px;color:var(--muted)">${(f.size/1024).toFixed(1)}KB</span></div>`).join('');
+  document.getElementById('mp-action').innerHTML=`<button class="btn btn-primary mt12" onclick="toast('✅ PDF merge requires server-side processing. Connect your backend API.')">📎 Merge ${files.length} PDFs</button>`;
+}
+function showPDFInfo(id,infoId){
+  const f=document.getElementById(id)?.files[0];if(!f)return;
+  const el=document.getElementById(infoId);
+  if(el)el.innerHTML=`<div style="background:var(--bg4);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;margin:12px 0 16px">
+    <span style="font-size:36px">📄</span>
+    <div><div style="font-weight:600">${f.name}</div><div style="font-size:13px;color:var(--muted)">${(f.size/1024).toFixed(1)} KB</div></div>
+  </div>
+  <button class="btn btn-primary" onclick="toast('This PDF tool requires server-side processing. Connect your backend API to enable.')">⚡ Process PDF</button>
+  <div style="margin-top:10px;font-size:13px;color:var(--muted)">ℹ️ PDF processing requires server integration (e.g. pdf-lib, pdf.js, or an API).</div>`;
+}
+function showUpscalePreview(){
+  const f=document.getElementById('aiu-file')?.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const el=document.getElementById('aiu-result');
+    if(el)el.innerHTML=`<div><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Original image loaded</div><img src="${e.target.result}" style="max-height:200px;border-radius:var(--r2);border:1px solid var(--border)"><div class="mt12"><button class="btn btn-primary" onclick="toast('AI upscaling requires API integration (e.g. Real-ESRGAN API). Connect in settings.')">✨ Upscale 4× with AI</button></div></div>`;
+  };
+  r.readAsDataURL(f);
+}
+
+// ── AI Tool Runner ──
+function runAITool(btn, action){
+  const inp=document.getElementById('ai-in')?.value||'';
+  if(!inp.trim()){toast('Enter some text first','err');return;}
+  btn.disabled=true;btn.textContent='⏳ Processing…';
+  setTimeout(()=>{
+    btn.disabled=false;btn.textContent='✨ '+action;
+    const el=document.getElementById('ai-out');
+    if(el){el.style.color='var(--muted)';el.textContent='[Demo Mode] AI API not connected. To enable live AI results:\n1. Get an Anthropic/OpenAI API key\n2. Add it to your .env file\n3. Connect the API endpoint to this tool\n\nThe UI and flow are fully production-ready!';}
+    toast('💡 Connect API key to enable live AI');
+  },1500);
+}
+
+/* ============================================================
+   UTILITIES
+============================================================ */
+function setEl(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+function setElVal(id,v){const e=document.getElementById(id);if(e)e.value=v;}
+function setElStyle(id,v,s){const e=document.getElementById(id);if(e){e.textContent=v;e.style.cssText=s;}}
+function clearEl(id){const e=document.getElementById(id);if(e)(e.tagName==='TEXTAREA'||e.tagName==='INPUT')?e.value='':e.textContent='';}
+function copyEl(id){const e=document.getElementById(id);if(e)copyText(e.textContent||e.innerText);}
+function copyVal(id){const e=document.getElementById(id);if(e)copyText(e.value);}
+function copyText(t){
+  if(!t||!t.trim())return;
+  navigator.clipboard.writeText(t).then(()=>toast('✅ Copied to clipboard!')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('✅ Copied!');
+  });
+}
+let _toastTO;
+function toast(msg, type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast show '+(type==='err'?'err':'ok');
+  clearTimeout(_toastTO);_toastTO=setTimeout(()=>el.classList.remove('show'),2800);
+}
+function toggleFaq(el){el.closest('.faq-item').classList.toggle('open');}
+
+/* ============================================================
+   INIT
+============================================================ */
+// Responsive sidebar toggle
+function checkResp(){
+  const btn=document.querySelector('.menu-btn');
+  if(window.innerWidth<=960){if(btn)btn.style.display='flex';}
+  else{if(btn)btn.style.display='none';closeSidebar();}
+}
+window.addEventListener('resize',checkResp);
+checkResp();
+
+// Init PCT calc after tool loads
+document.addEventListener('click',()=>{
+  if(activeToolId==='pct-calc'&&!document.getElementById('pct-result')){
+    setPctMode('basic');
+  }
+});
+
+// Init pages
+renderHome();
+renderBlog();
+
+// Init GPA courses
+setTimeout(()=>{if(document.getElementById('gpa-courses'))renderGPACourses();},200);
+// Init tip calc
+setTimeout(()=>{if(document.getElementById('tip-result'))calcTip();},200);
+// Init UUID
+setTimeout(()=>{if(document.getElementById('uuid-out'))genUUID();},200);
+// Init pct
+setTimeout(()=>{
+  if(document.getElementById('pct-ui')){
+    setPctMode('basic',document.querySelector('#pct-tabs .tab-btn'));
+  }
+},200);
+</script>
+</body>
+</html>
